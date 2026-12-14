@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Offline Mode 1.0.2\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Offline Mode"
+msgstr ""
+
+msgid "Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link."
+msgstr ""
+
+msgid "Offline mode active"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Turn off offline mode"
+msgstr ""
+
+msgid "Enable offline mode"
+msgstr ""
+
+msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."
+msgstr ""
+
+msgid "Heading"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
+msgstr ""
+
+msgid "Background image"
+msgstr ""
+
+msgid "Select image"
+msgstr ""
+
+msgid "Remove image"
+msgstr ""
+
+msgid "Open preview"
+msgstr ""
+
+msgid "We'll be right back"
+msgstr ""
+
+msgid "This website is temporarily unavailable. Please try again later."
+msgstr ""
+
+msgid "Choose background image"
+msgstr ""
+
+msgid "Use image"
+msgstr ""
+
+msgid "You do not have permission to do this."
+msgstr ""

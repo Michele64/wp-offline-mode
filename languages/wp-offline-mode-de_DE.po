@@ -1,0 +1,64 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Offline Mode 1.0.2\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: de_DE\n"
+
+msgid "Offline Mode"
+msgstr "Offline-Modus"
+
+msgid "Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link."
+msgstr "Schaltet die Website offline: Hinweis in der Admin-Leiste, frei wählbares Hintergrundbild und Freitext mit verschleiertem E-Mail-Link."
+
+msgid "Offline mode active"
+msgstr "Offline-Modus aktiv"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Turn off offline mode"
+msgstr "Offline-Modus ausschalten"
+
+msgid "Enable offline mode"
+msgstr "Offline-Modus aktivieren"
+
+msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."
+msgstr "Besucher sehen die Offline-Seite (HTTP 503). Administratoren sehen die Website weiterhin normal."
+
+msgid "Heading"
+msgstr "Überschrift"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
+msgstr "E-Mail-Adresse verschleiern: [email]name@beispiel.de[/email] oder [email=name@beispiel.de]Linktext[/email]"
+
+msgid "Background image"
+msgstr "Hintergrundbild"
+
+msgid "Select image"
+msgstr "Bild auswählen"
+
+msgid "Remove image"
+msgstr "Bild entfernen"
+
+msgid "Open preview"
+msgstr "Vorschau öffnen"
+
+msgid "We'll be right back"
+msgstr "Wir sind gleich wieder da"
+
+msgid "This website is temporarily unavailable. Please try again later."
+msgstr "Diese Website ist vorübergehend nicht erreichbar. Bitte versuchen Sie es später noch einmal."
+
+msgid "Choose background image"
+msgstr "Hintergrundbild wählen"
+
+msgid "Use image"
+msgstr "Bild verwenden"
+
+msgid "You do not have permission to do this."
+msgstr "Dazu fehlt die Berechtigung."

@@ -1,0 +1,383 @@
+<?php
+/**
+ * Plugin Name:       Offline Mode
+ * Plugin URI:        https://github.com/Michele64/wp-offline-mode
+ * Description:       Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link.
+ * Version:           1.0.2
+ * Requires at least: 5.8
+ * Requires PHP:      7.4
+ * Author:            Michele Chesi
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       wp-offline-mode
+ * Domain Path:       /languages
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'OFFLINE_MODE_VERSION', '1.0.2' );
+define( 'OFFLINE_MODE_FILE', __FILE__ );
+define( 'OFFLINE_MODE_DIR', plugin_dir_path( __FILE__ ) );
+define( 'OFFLINE_MODE_URL', plugin_dir_url( __FILE__ ) );
+
+// Automatic updates via GitHub releases (Plugin Update Checker).
+require_once OFFLINE_MODE_DIR . 'lib/plugin-update-checker/plugin-update-checker.php';
+
+$offline_mode_updater = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
+	'https://github.com/Michele64/wp-offline-mode/',
+	__FILE__,
+	'wp-offline-mode'
+);
+$offline_mode_updater->getVcsApi()->enableReleaseAssets();
+
+/**
+ * Main plugin class.
+ */
+final class Offline_Mode {
+
+	const OPTION = 'offline_mode_settings';
+
+	/** @var Offline_Mode|null */
+	private static $instance = null;
+
+	public static function instance() {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+	private function __construct() {
+		add_action( 'init', array( $this, 'load_textdomain' ) );
+		add_action( 'template_redirect', array( $this, 'maybe_show_offline_page' ), 0 );
+
+		// Admin bar notice (front end and back end).
+		add_action( 'admin_bar_menu', array( $this, 'admin_bar_node' ), 100 );
+		add_action( 'wp_enqueue_scripts', array( $this, 'admin_bar_style' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'admin_bar_style' ) );
+
+		// Settings.
+		add_action( 'admin_menu', array( $this, 'add_settings_page' ) );
+		add_action( 'admin_init', array( $this, 'register_settings' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
+		add_action( 'admin_post_offline_mode_disable', array( $this, 'handle_disable' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( OFFLINE_MODE_FILE ), array( $this, 'action_links' ) );
+	}
+
+	public function load_textdomain() {
+		load_plugin_textdomain( 'wp-offline-mode', false, dirname( plugin_basename( OFFLINE_MODE_FILE ) ) . '/languages' );
+	}
+
+	/* ------------------------------------------------------------------
+	 * Settings helpers
+	 * ---------------------------------------------------------------- */
+
+	public static function defaults() {
+		return array(
+			'enabled'  => 0,
+			'headline' => __( 'We\'ll be right back', 'wp-offline-mode' ),
+			'text'     => __( 'This website is temporarily unavailable. Please try again later.', 'wp-offline-mode' ),
+			'image_id' => 0,
+		);
+	}
+
+	public static function get_settings() {
+		$saved = get_option( self::OPTION, array() );
+		return wp_parse_args( is_array( $saved ) ? $saved : array(), self::defaults() );
+	}
+
+	private function is_active() {
+		$settings = self::get_settings();
+		return ! empty( $settings['enabled'] );
+	}
+
+	/**
+	 * Users who may see the normal site while offline mode is active.
+	 */
+	private function user_can_bypass() {
+		return (bool) apply_filters( 'offline_mode_user_can_bypass', current_user_can( 'manage_options' ) );
+	}
+
+	/* ------------------------------------------------------------------
+	 * Front end: offline page
+	 * ---------------------------------------------------------------- */
+
+	public function maybe_show_offline_page() {
+		$preview = isset( $_GET['offline-mode-preview'] ) && $this->user_can_bypass(); // phpcs:ignore WordPress.Security.NonceVerification
+
+		if ( ! $preview ) {
+			if ( ! $this->is_active() || $this->user_can_bypass() ) {
+				return;
+			}
+		}
+
+		if ( ! $preview ) {
+			status_header( 503 );
+			header( 'Retry-After: 3600' );
+			nocache_headers();
+		}
+		header( 'Content-Type: text/html; charset=' . get_bloginfo( 'charset' ) );
+		header( 'X-Robots-Tag: noindex, nofollow' );
+
+		$this->render_page();
+		exit;
+	}
+
+	private function render_page() {
+		$settings = self::get_settings();
+		$image    = $settings['image_id'] ? wp_get_attachment_image_url( (int) $settings['image_id'], 'full' ) : '';
+		$headline = trim( (string) $settings['headline'] );
+		$title    = $headline !== '' ? $headline . ' – ' . get_bloginfo( 'name' ) : get_bloginfo( 'name' );
+		?>
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo( 'charset' ); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title><?php echo esc_html( $title ); ?></title>
+<style>
+	*{box-sizing:border-box}
+	html,body{height:100%;margin:0}
+	body{display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;color:#1d2327;background:#2c3338 center/cover no-repeat fixed}
+	.om-card{max-width:620px;width:100%;padding:40px 36px;background:rgba(255,255,255,.92);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center}
+	.om-card h1{margin:0 0 16px;font-size:2rem;line-height:1.2}
+	.om-card p{margin:0 0 1em}
+	.om-card p:last-child{margin-bottom:0}
+	.om-card a{color:#2271b1}
+</style>
+<?php if ( $image ) : ?>
+<style>body{background-image:url("<?php echo esc_url( $image ); ?>")}</style>
+<?php endif; ?>
+</head>
+<body>
+	<main class="om-card">
+		<?php if ( $headline !== '' ) : ?>
+			<h1><?php echo esc_html( $headline ); ?></h1>
+		<?php endif; ?>
+		<?php echo self::render_text( $settings['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in render_text(). ?>
+	</main>
+</body>
+</html>
+		<?php
+	}
+
+	/**
+	 * Turns the free text into safe HTML and obfuscates email links.
+	 *
+	 * Syntax: [email]name@example.com[/email]  or  [email=name@example.com]Link text[/email]
+	 *
+	 * @param string $text Raw text from the settings.
+	 * @return string HTML.
+	 */
+	public static function render_text( $text ) {
+		$html = wpautop( wp_kses_post( (string) $text ) );
+
+		return preg_replace_callback(
+			'/\[email(?:=([^\]\s]+))?\](.*?)\[\/email\]/is',
+			array( __CLASS__, 'email_callback' ),
+			$html
+		);
+	}
+
+	private static function email_callback( $m ) {
+		$inner = trim( wp_strip_all_tags( $m[2] ) );
+		$email = sanitize_email( $m[1] !== '' ? $m[1] : $inner );
+
+		if ( ! is_email( $email ) ) {
+			return esc_html( $inner );
+		}
+
+		// antispambot() converts characters to random HTML entities.
+		$obfuscated = antispambot( $email );
+		$label      = ( $m[1] !== '' && $inner !== '' ) ? esc_html( $inner ) : $obfuscated;
+
+		return '<a href="' . 'mailto:' . $obfuscated . '">' . $label . '</a>';
+	}
+
+	/* ------------------------------------------------------------------
+	 * Admin bar
+	 * ---------------------------------------------------------------- */
+
+	public function admin_bar_node( $wp_admin_bar ) {
+		if ( ! $this->is_active() || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$wp_admin_bar->add_node(
+			array(
+				'id'    => 'offline-mode',
+				'title' => '<span class="ab-icon dashicons dashicons-hidden" style="font-family:dashicons;margin-top:2px"></span> ' . esc_html__( 'Offline mode active', 'wp-offline-mode' ),
+				'href'  => admin_url( 'options-general.php?page=offline-mode' ),
+			)
+		);
+		$wp_admin_bar->add_node(
+			array(
+				'parent' => 'offline-mode',
+				'id'     => 'offline-mode-settings',
+				'title'  => esc_html__( 'Settings', 'wp-offline-mode' ),
+				'href'   => admin_url( 'options-general.php?page=offline-mode' ),
+			)
+		);
+		$wp_admin_bar->add_node(
+			array(
+				'parent' => 'offline-mode',
+				'id'     => 'offline-mode-disable',
+				'title'  => esc_html__( 'Turn off offline mode', 'wp-offline-mode' ),
+				'href'   => wp_nonce_url( admin_url( 'admin-post.php?action=offline_mode_disable' ), 'offline_mode_disable' ),
+			)
+		);
+	}
+
+	public function admin_bar_style() {
+		if ( ! $this->is_active() || ! is_admin_bar_showing() || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		wp_add_inline_style(
+			'admin-bar',
+			'#wpadminbar #wp-admin-bar-offline-mode > .ab-item{background:#d63638;color:#fff;font-weight:600}'
+			. '#wpadminbar #wp-admin-bar-offline-mode:hover > .ab-item,#wpadminbar #wp-admin-bar-offline-mode.hover > .ab-item{background:#b32d2e;color:#fff}'
+		);
+	}
+
+	public function handle_disable() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'wp-offline-mode' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'offline_mode_disable' );
+
+		$settings            = self::get_settings();
+		$settings['enabled'] = 0;
+		update_option( self::OPTION, $settings );
+
+		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url( 'options-general.php?page=offline-mode' ) );
+		exit;
+	}
+
+	/* ------------------------------------------------------------------
+	 * Settings page
+	 * ---------------------------------------------------------------- */
+
+	public function add_settings_page() {
+		add_options_page(
+			__( 'Offline Mode', 'wp-offline-mode' ),
+			__( 'Offline Mode', 'wp-offline-mode' ),
+			'manage_options',
+			'offline-mode',
+			array( $this, 'render_settings_page' )
+		);
+	}
+
+	public function action_links( $links ) {
+		array_unshift(
+			$links,
+			'<a href="' . esc_url( admin_url( 'options-general.php?page=offline-mode' ) ) . '">' . esc_html__( 'Settings', 'wp-offline-mode' ) . '</a>'
+		);
+		return $links;
+	}
+
+	public function register_settings() {
+		register_setting(
+			'offline_mode',
+			self::OPTION,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( $this, 'sanitize_settings' ),
+				'default'           => self::defaults(),
+			)
+		);
+	}
+
+	public function sanitize_settings( $input ) {
+		$input = is_array( $input ) ? $input : array();
+
+		return array(
+			'enabled'  => empty( $input['enabled'] ) ? 0 : 1,
+			'headline' => sanitize_text_field( $input['headline'] ?? '' ),
+			'text'     => wp_kses_post( $input['text'] ?? '' ),
+			'image_id' => absint( $input['image_id'] ?? 0 ),
+		);
+	}
+
+	public function enqueue_admin_assets( $hook ) {
+		if ( 'settings_page_offline-mode' !== $hook ) {
+			return;
+		}
+		wp_enqueue_media();
+		wp_enqueue_script( 'offline-mode-admin', OFFLINE_MODE_URL . 'assets/admin.js', array( 'jquery' ), OFFLINE_MODE_VERSION, true );
+		wp_localize_script(
+			'offline-mode-admin',
+			'offlineModeL10n',
+			array(
+				'frameTitle'  => __( 'Choose background image', 'wp-offline-mode' ),
+				'frameButton' => __( 'Use image', 'wp-offline-mode' ),
+			)
+		);
+	}
+
+	public function render_settings_page() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$s       = self::get_settings();
+		$img_url = $s['image_id'] ? wp_get_attachment_image_url( (int) $s['image_id'], 'medium' ) : '';
+		?>
+		<div class="wrap">
+			<h1><?php esc_html_e( 'Offline Mode', 'wp-offline-mode' ); ?></h1>
+			<form method="post" action="options.php">
+				<?php settings_fields( 'offline_mode' ); ?>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Enable offline mode', 'wp-offline-mode' ); ?></th>
+						<td>
+							<label>
+								<input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[enabled]" value="1" <?php checked( $s['enabled'], 1 ); ?>>
+								<?php esc_html_e( 'Enable offline mode', 'wp-offline-mode' ); ?>
+							</label>
+							<p class="description"><?php esc_html_e( 'Visitors see the offline page (HTTP 503). Administrators still see the website as usual.', 'wp-offline-mode' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="om-headline"><?php esc_html_e( 'Heading', 'wp-offline-mode' ); ?></label></th>
+						<td><input type="text" class="regular-text" id="om-headline" name="<?php echo esc_attr( self::OPTION ); ?>[headline]" value="<?php echo esc_attr( $s['headline'] ); ?>"></td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Text', 'wp-offline-mode' ); ?></th>
+						<td>
+							<?php
+							wp_editor(
+								$s['text'],
+								'offline_mode_text',
+								array(
+									'textarea_name' => self::OPTION . '[text]',
+									'textarea_rows' => 8,
+									'media_buttons' => false,
+									'teeny'         => true,
+								)
+							);
+							?>
+							<p class="description"><?php esc_html_e( 'Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]', 'wp-offline-mode' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Background image', 'wp-offline-mode' ); ?></th>
+						<td>
+							<input type="hidden" id="om-image-id" name="<?php echo esc_attr( self::OPTION ); ?>[image_id]" value="<?php echo esc_attr( (int) $s['image_id'] ); ?>">
+							<div id="om-image-preview" style="margin-bottom:10px;<?php echo $img_url ? '' : 'display:none;'; ?>">
+								<img src="<?php echo esc_url( $img_url ); ?>" alt="" style="max-width:300px;height:auto;border:1px solid #c3c4c7">
+							</div>
+							<button type="button" class="button" id="om-image-select"><?php esc_html_e( 'Select image', 'wp-offline-mode' ); ?></button>
+							<button type="button" class="button" id="om-image-remove" <?php echo $s['image_id'] ? '' : 'style="display:none"'; ?>><?php esc_html_e( 'Remove image', 'wp-offline-mode' ); ?></button>
+						</td>
+					</tr>
+				</table>
+				<?php submit_button(); ?>
+				<p><a class="button" href="<?php echo esc_url( home_url( '/?offline-mode-preview=1' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open preview', 'wp-offline-mode' ); ?></a></p>
+			</form>
+			<p class="description">v<?php echo esc_html( OFFLINE_MODE_VERSION ); ?></p>
+		</div>
+		<?php
+	}
+}
+
+Offline_Mode::instance();
