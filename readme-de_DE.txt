@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Einfacher Offline-Modus: Besucher sehen eine Offline-Seite (HTTP 503), Administr
 3. Unter Einstellungen → Offline-Modus konfigurieren.
 
 == Changelog ==
+
+= 1.1.0 =
+* Neu: Button in der Editor-Leiste zum Einfügen eines verschleierten E-Mail-Links (Adresse und optionaler Linktext).
 
 = 1.0.2 =
 * Plugin-Slug auf wp-offline-mode umbenannt (Ordner, Hauptdatei, Textdomain, GitHub-Repository).

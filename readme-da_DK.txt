@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Simpel offlinetilstand: besøgende ser en offlineside (HTTP 503), administratore
 3. Konfigurer under Indstillinger → Offlinetilstand.
 
 == Changelog ==
+
+= 1.1.0 =
+* Nyt: knap i editorens værktøjslinje til at indsætte et sløret e-mail-link (adresse og valgfri linktekst).
 
 = 1.0.2 =
 * Plugin-slug omdøbt til wp-offline-mode (mappe, hovedfil, tekstdomæne, GitHub-repository).

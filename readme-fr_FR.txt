@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Mode hors ligne simple : les visiteurs voient une page hors ligne (HTTP 503), le
 3. Configurez-le sous Réglages → Mode hors ligne.
 
 == Changelog ==
+
+= 1.1.0 =
+* Nouveau : bouton dans la barre de l'éditeur pour insérer un lien e-mail masqué (adresse et texte du lien facultatif).
 
 = 1.0.2 =
 * Slug de l'extension renommé en wp-offline-mode (dossier, fichier principal, text domain, dépôt GitHub).
