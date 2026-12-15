@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Simpel offlinetilstand: besøgende ser en offlineside (HTTP 503), administratore
 3. Konfigurer under Indstillinger → Offlinetilstand.
 
 == Changelog ==
+
+= 1.1.3 =
+* E-mail-knappen i editoren er nu altid synlig (et „@“ som tekst i stedet for et ikon, der afhang af ikonskrifttypen), og der er desuden en knap „@ email“ i editorens fane Tekst.
 
 = 1.1.2 =
 * Tilføjet oversættelser: spansk, portugisisk (Brasilien), hollandsk, polsk, japansk og kinesisk (forenklet); „Tested up to“ hævet til WordPress 7.2.

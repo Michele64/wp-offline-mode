@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Eenvoudige offlinemodus: bezoekers zien een offlinepagina (HTTP 503), beheerders
 3. Stel hem in onder Instellingen → Offlinemodus.
 
 == Changelog ==
+
+= 1.1.3 =
+* De e-mailknop in de editor is nu altijd zichtbaar (een tekst-“@” in plaats van een pictogram dat van het pictogramlettertype afhing) en er is extra een knop “@ email” op het tabblad Tekst van de editor.
 
 = 1.1.2 =
 * Vertalingen toegevoegd voor Spaans, Portugees (Brazilië), Nederlands, Pools, Japans en Chinees (vereenvoudigd); “Getest tot” bijgewerkt naar WordPress 7.2.

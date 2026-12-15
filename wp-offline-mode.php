@@ -3,7 +3,7 @@
  * Plugin Name:       Offline Mode
  * Plugin URI:        https://github.com/Michele64/wp-offline-mode
  * Description:       Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link.
- * Version:           1.1.2
+ * Version:           1.1.3
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OFFLINE_MODE_VERSION', '1.1.2' );
+define( 'OFFLINE_MODE_VERSION', '1.1.3' );
 define( 'OFFLINE_MODE_FILE', __FILE__ );
 define( 'OFFLINE_MODE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OFFLINE_MODE_URL', plugin_dir_url( __FILE__ ) );
@@ -448,8 +448,7 @@ final class Offline_Mode {
 			return;
 		}
 		wp_enqueue_media();
-		wp_enqueue_style( 'wp-offline-mode-admin', OFFLINE_MODE_URL . 'assets/admin.css', array( 'dashicons' ), OFFLINE_MODE_VERSION );
-		wp_enqueue_script( 'offline-mode-admin', OFFLINE_MODE_URL . 'assets/admin.js', array( 'jquery' ), OFFLINE_MODE_VERSION, true );
+		wp_enqueue_script( 'offline-mode-admin', OFFLINE_MODE_URL . 'assets/admin.js', array( 'jquery', 'quicktags' ), OFFLINE_MODE_VERSION, true );
 		wp_localize_script(
 			'offline-mode-admin',
 			'offlineModeL10n',

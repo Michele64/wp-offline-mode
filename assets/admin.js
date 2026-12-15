@@ -40,3 +40,29 @@ jQuery( function ( $ ) {
 		$remove.hide();
 	} );
 } );
+
+/* Email button for the "Text" (HTML) tab of the editor. */
+( function () {
+	'use strict';
+
+	if ( typeof QTags === 'undefined' || typeof offlineModeL10n === 'undefined' ) {
+		return;
+	}
+
+	var EMAIL_RE = /^[^\s@\[\]]+@[^\s@\[\]]+\.[^\s@\[\]]+$/;
+
+	QTags.addButton( 'offline_mode_email', '@ email', function () {
+		var email = window.prompt( offlineModeL10n.emailAddress, '' );
+		if ( null === email ) {
+			return;
+		}
+		email = email.trim();
+		if ( ! EMAIL_RE.test( email ) ) {
+			window.alert( offlineModeL10n.emailInvalid );
+			return;
+		}
+		var text = window.prompt( offlineModeL10n.emailLinkText, '' );
+		text = ( text || '' ).replace( /[\[\]]/g, '' ).trim();
+		QTags.insertContent( text ? '[email=' + email + ']' + text + '[/email]' : '[email]' + email + '[/email]' );
+	}, '', '', offlineModeL10n.emailTitle, 100, 'offline_mode_text' );
+} )();

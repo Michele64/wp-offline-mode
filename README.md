@@ -1,6 +1,6 @@
 # Offline Mode (wp-offline-mode)
 
-**Version:** 1.1.2
+**Version:** 1.1.3
 
 A simple "offline" / maintenance mode plugin for WordPress.
 

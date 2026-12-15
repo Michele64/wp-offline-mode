@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Modo sin conexión sencillo: los visitantes ven una página de sitio fuera de l�
 3. Configúralo en Ajustes → Modo sin conexión.
 
 == Changelog ==
+
+= 1.1.3 =
+* El botón de correo del editor ahora siempre es visible (una «@» de texto en lugar de un icono que dependía de la fuente de iconos) y hay además un botón «@ email» en la pestaña Texto del editor.
 
 = 1.1.2 =
 * Añadidas traducciones al español, portugués (Brasil), neerlandés, polaco, japonés y chino (simplificado); «Probado hasta» actualizado a WordPress 7.2.

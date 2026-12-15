@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 設定 → オフラインモード で設定します。
 
 == Changelog ==
+
+= 1.1.3 =
+* エディターのメールボタンが常に表示されるようになりました(アイコンフォントに依存するアイコンの代わりに、文字の「@」を使用)。また、エディターの「テキスト」タブに「@ email」ボタンを追加しました。
 
 = 1.1.2 =
 * スペイン語、ポルトガル語(ブラジル)、オランダ語、ポーランド語、日本語、中国語(簡体字)の翻訳を追加し、「動作確認済みバージョン」を WordPress 7.2 に更新しました。

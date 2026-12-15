@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Mode hors ligne simple : les visiteurs voient une page hors ligne (HTTP 503), le
 3. Configurez-le sous Réglages → Mode hors ligne.
 
 == Changelog ==
+
+= 1.1.3 =
+* Le bouton e-mail de l'éditeur est désormais toujours visible (un « @ » en texte au lieu d'une icône dépendant de la police d'icônes) et un bouton « @ email » est ajouté dans l'onglet Texte de l'éditeur.
 
 = 1.1.2 =
 * Ajout de traductions : espagnol, portugais (Brésil), néerlandais, polonais, japonais et chinois (simplifié) ; « Tested up to » passé à WordPress 7.2.

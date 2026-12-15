@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 在 设置 → 离线模式 中进行配置。
 
 == Changelog ==
+
+= 1.1.3 =
+* 编辑器中的电子邮件按钮现在始终可见(使用文字“@”,不再依赖图标字体的图标);并在编辑器的“文本”标签页中新增了“@ email”按钮。
 
 = 1.1.2 =
 * 新增翻译:西班牙语、葡萄牙语(巴西)、荷兰语、波兰语、日语和简体中文;“已测试到”更新为 WordPress 7.2。

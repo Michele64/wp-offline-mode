@@ -9,7 +9,7 @@
 
 		editor.addButton( 'offline_mode_email', {
 			title: l10n.emailTitle || 'Insert obfuscated email link',
-			icon: 'offline_mode_email',
+			text: '@', // Visible without any icon font.
 			onclick: function () {
 				var selected = editor.selection.getContent( { format: 'text' } ).trim();
 				var isMail = EMAIL_RE.test( selected );

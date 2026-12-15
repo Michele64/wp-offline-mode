@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Prosty tryb offline: odwiedzający widzą stronę offline (HTTP 503), a administ
 3. Skonfiguruj ją w Ustawienia → Tryb offline.
 
 == Changelog ==
+
+= 1.1.3 =
+* Przycisk e-mail w edytorze jest teraz zawsze widoczny (tekstowy znak „@” zamiast ikony zależnej od czcionki ikon), a na karcie Tekst edytora dodano przycisk „@ email”.
 
 = 1.1.2 =
 * Dodano tłumaczenia: hiszpański, portugalski (Brazylia), niderlandzki, polski, japoński i chiński (uproszczony); „Przetestowano do” zaktualizowano do WordPress 7.2.
