@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Eenvoudige offlinemodus: bezoekers zien een offlinepagina (HTTP 503), beheerders
 3. Stel hem in onder Instellingen → Offlinemodus.
 
 == Changelog ==
+
+= 1.1.5 =
+* De e-mailknop van de editor toont nu een enveloppictogram in plaats van een “@”.
 
 = 1.1.4 =
 * De e-mailknop van de editor hangt niet meer af van het laden van een extern TinyMCE-pluginbestand door WordPress (wat bij sommige installaties niet gebeurde); hij wordt nu rechtstreeks toegevoegd door het script van de instellingenpagina, op zowel het tabblad Visueel als Tekst.

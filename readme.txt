@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Simple offline mode: visitors see an offline page (HTTP 503), administrators see
 3. Configure it under Settings → Offline Mode.
 
 == Changelog ==
+
+= 1.1.5 =
+* The editor's email button now shows an envelope icon instead of an "@".
 
 = 1.1.4 =
 * The editor's email button no longer depends on WordPress loading an external TinyMCE plugin file (which did not happen on some setups); it is now added directly by the settings page script, in both the Visual and the Text tab.

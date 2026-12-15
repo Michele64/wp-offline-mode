@@ -20,7 +20,8 @@
 			}
 
 			editor.addButton( 'offline_mode_email', {
-				text: '@', // Visible without any icon font.
+				// Envelope as an inline SVG: visible without any icon font.
+				image: 'data:image/svg+xml;utf8,' + encodeURIComponent( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="20" height="20"><path fill="#50575e" d="M2 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm.8 1.8v.4L10 11l7.2-4.8v-.4zm14.4 2.5L10 13.1 2.8 8.3v5.9h14.4z"/></svg>' ),
 				tooltip: l10n.emailTitle || 'Insert obfuscated email link',
 				onclick: function () {
 					var selected = editor.selection.getContent( { format: 'text' } ).trim();

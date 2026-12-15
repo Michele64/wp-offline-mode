@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 在 设置 → 离线模式 中进行配置。
 
 == Changelog ==
+
+= 1.1.5 =
+* 编辑器的电子邮件按钮现在显示信封图标,而不是“@”。
 
 = 1.1.4 =
 * 编辑器的电子邮件按钮不再依赖 WordPress 加载外部 TinyMCE 插件文件(在某些环境中不会加载);现在由设置页面的脚本直接添加,可用于“可视化”和“文本”两个标签页。

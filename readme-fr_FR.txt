@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Mode hors ligne simple : les visiteurs voient une page hors ligne (HTTP 503), le
 3. Configurez-le sous Réglages → Mode hors ligne.
 
 == Changelog ==
+
+= 1.1.5 =
+* Le bouton e-mail de l'éditeur affiche désormais une icône d'enveloppe au lieu d'un « @ ».
 
 = 1.1.4 =
 * Le bouton e-mail de l'éditeur ne dépend plus du chargement par WordPress d'un fichier de plugin TinyMCE externe (ce qui n'avait pas lieu sur certaines installations) ; il est désormais ajouté directement par le script de la page de réglages, dans les onglets Visuel et Texte.

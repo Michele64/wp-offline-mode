@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Simpel offlinetilstand: besøgende ser en offlineside (HTTP 503), administratore
 3. Konfigurer under Indstillinger → Offlinetilstand.
 
 == Changelog ==
+
+= 1.1.5 =
+* E-mail-knappen i editoren viser nu et brevikon i stedet for et „@“.
 
 = 1.1.4 =
 * Editorens e-mail-knap afhænger ikke længere af, at WordPress indlæser en ekstern TinyMCE-plugin-fil (hvilket ikke skete på nogle opsætninger); den tilføjes nu direkte af indstillingssidens script, både i fanen Visuel og Tekst.

@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Prosty tryb offline: odwiedzający widzą stronę offline (HTTP 503), a administ
 3. Skonfiguruj ją w Ustawienia → Tryb offline.
 
 == Changelog ==
+
+= 1.1.5 =
+* Przycisk e-mail w edytorze pokazuje teraz ikonę koperty zamiast znaku „@”.
 
 = 1.1.4 =
 * Przycisk e-mail w edytorze nie zależy już od tego, czy WordPress wczyta zewnętrzny plik wtyczki TinyMCE (co w niektórych instalacjach nie następowało); jest teraz dodawany bezpośrednio przez skrypt strony ustawień, zarówno na karcie Wizualny, jak i Tekst.
