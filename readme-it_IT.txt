@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Semplice modalità offline: i visitatori vedono una pagina offline (HTTP 503), g
 3. Configuralo in Impostazioni → Modalità offline.
 
 == Changelog ==
+
+= 1.1.4 =
+* Il pulsante e-mail dell'editor non dipende più dal caricamento di un file plugin TinyMCE esterno da parte di WordPress (cosa che in alcune installazioni non avveniva); ora viene aggiunto direttamente dallo script della pagina delle impostazioni, sia nella scheda Visuale sia in quella Testo.
 
 = 1.1.3 =
 * Il pulsante e-mail nell'editor è ora sempre visibile (una «@» testuale al posto di un'icona che dipendeva dal font delle icone) ed è presente anche un pulsante «@ email» nella scheda Testo dell'editor.

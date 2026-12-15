@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 設定 → オフラインモード で設定します。
 
 == Changelog ==
+
+= 1.1.4 =
+* エディターのメールボタンは、WordPress が外部の TinyMCE プラグインファイルを読み込むことに依存しなくなりました(一部の環境では読み込まれませんでした)。設定ページのスクリプトから直接追加され、「ビジュアル」と「テキスト」の両方のタブで使えます。
 
 = 1.1.3 =
 * エディターのメールボタンが常に表示されるようになりました(アイコンフォントに依存するアイコンの代わりに、文字の「@」を使用)。また、エディターの「テキスト」タブに「@ email」ボタンを追加しました。

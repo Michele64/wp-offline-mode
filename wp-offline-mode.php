@@ -3,7 +3,7 @@
  * Plugin Name:       Offline Mode
  * Plugin URI:        https://github.com/Michele64/wp-offline-mode
  * Description:       Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link.
- * Version:           1.1.3
+ * Version:           1.1.4
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OFFLINE_MODE_VERSION', '1.1.3' );
+define( 'OFFLINE_MODE_VERSION', '1.1.4' );
 define( 'OFFLINE_MODE_FILE', __FILE__ );
 define( 'OFFLINE_MODE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OFFLINE_MODE_URL', plugin_dir_url( __FILE__ ) );
@@ -173,8 +173,6 @@ final class Offline_Mode {
 		add_action( 'admin_menu', array( $this, 'add_settings_page' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
-		add_filter( 'mce_external_plugins', array( $this, 'add_mce_plugin' ), 10, 2 );
-		add_filter( 'teeny_mce_buttons', array( $this, 'add_mce_button' ), 10, 2 );
 		add_action( 'admin_post_offline_mode_disable', array( $this, 'handle_disable' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( OFFLINE_MODE_FILE ), array( $this, 'action_links' ) );
 	}
@@ -414,41 +412,13 @@ final class Offline_Mode {
 		);
 	}
 
-	/**
-	 * Registers the TinyMCE plugin (email button) for our text editor only.
-	 *
-	 * @param array  $plugins   External TinyMCE plugins.
-	 * @param string $editor_id Editor ID.
-	 * @return array
-	 */
-	public function add_mce_plugin( $plugins, $editor_id = '' ) {
-		if ( 'offline_mode_text' === $editor_id ) {
-			$plugins['offline_mode_email'] = OFFLINE_MODE_URL . 'assets/tinymce-email.js?ver=' . OFFLINE_MODE_VERSION;
-		}
-		return $plugins;
-	}
-
-	/**
-	 * Adds the email button after the link button in the teeny toolbar.
-	 *
-	 * @param array  $buttons   Toolbar buttons.
-	 * @param string $editor_id Editor ID.
-	 * @return array
-	 */
-	public function add_mce_button( $buttons, $editor_id = '' ) {
-		if ( 'offline_mode_text' === $editor_id ) {
-			$pos = array_search( 'link', $buttons, true );
-			array_splice( $buttons, false === $pos ? count( $buttons ) : $pos + 1, 0, 'offline_mode_email' );
-		}
-		return $buttons;
-	}
-
 	public function enqueue_admin_assets( $hook ) {
 		if ( 'settings_page_offline-mode' !== $hook ) {
 			return;
 		}
 		wp_enqueue_media();
-		wp_enqueue_script( 'offline-mode-admin', OFFLINE_MODE_URL . 'assets/admin.js', array( 'jquery', 'quicktags' ), OFFLINE_MODE_VERSION, true );
+		wp_enqueue_script( 'offline-mode-admin', OFFLINE_MODE_URL . 'assets/admin.js', array( 'jquery' ), OFFLINE_MODE_VERSION, true );
+		wp_enqueue_script( 'offline-mode-editor-email', OFFLINE_MODE_URL . 'assets/editor-email.js', array( 'offline-mode-admin', 'quicktags', 'wp-tinymce' ), OFFLINE_MODE_VERSION, true );
 		wp_localize_script(
 			'offline-mode-admin',
 			'offlineModeL10n',
