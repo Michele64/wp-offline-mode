@@ -3,7 +3,7 @@
  * Plugin Name:       Offline Mode
  * Plugin URI:        https://github.com/Michele64/wp-offline-mode
  * Description:       Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link.
- * Version:           1.1.0
+ * Version:           1.1.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -15,20 +15,133 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OFFLINE_MODE_VERSION', '1.1.0' );
+define( 'OFFLINE_MODE_VERSION', '1.1.2' );
 define( 'OFFLINE_MODE_FILE', __FILE__ );
 define( 'OFFLINE_MODE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OFFLINE_MODE_URL', plugin_dir_url( __FILE__ ) );
 
-// Automatic updates via GitHub releases (Plugin Update Checker).
-require_once OFFLINE_MODE_DIR . 'lib/plugin-update-checker/plugin-update-checker.php';
+/**
+ * Automatic updates via GitHub releases (Plugin Update Checker).
+ * Only loaded in the backend and on cron, so front-end requests are not slowed
+ * down. Optional: constant OFFLINE_MODE_GITHUB_TOKEN in wp-config.php
+ * (fine-grained PAT, Contents: read-only) for a private repository or against
+ * API rate limits. The "View details" popup uses readme-<locale>.txt if present.
+ */
+function offline_mode_init_updater() {
+	if ( ! is_admin() && ! wp_doing_cron() ) {
+		return;
+	}
+	$loader = OFFLINE_MODE_DIR . 'lib/plugin-update-checker/plugin-update-checker.php';
+	if ( ! is_readable( $loader ) ) {
+		return;
+	}
+	require_once $loader;
 
-$offline_mode_updater = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
-	'https://github.com/Michele64/wp-offline-mode/',
-	__FILE__,
-	'wp-offline-mode'
-);
-$offline_mode_updater->getVcsApi()->enableReleaseAssets();
+	$checker = \YahnisElsts\PluginUpdateChecker\v6\PucFactory::buildUpdateChecker(
+		'https://github.com/Michele64/wp-offline-mode/',
+		OFFLINE_MODE_FILE,
+		'wp-offline-mode'
+	);
+	$checker->setBranch( 'main' );
+	$checker->getVcsApi()->enableReleaseAssets();
+	if ( defined( 'OFFLINE_MODE_GITHUB_TOKEN' ) && OFFLINE_MODE_GITHUB_TOKEN ) {
+		$checker->setAuthentication( OFFLINE_MODE_GITHUB_TOKEN );
+	}
+	$checker->addResultFilter( 'offline_mode_localize_plugin_info' );
+}
+add_action( 'init', 'offline_mode_init_updater', 20 );
+
+/**
+ * Escapes a readme line and turns [text](https://url) into links.
+ *
+ * @param string $text Raw line.
+ * @return string
+ */
+function offline_mode_readme_inline( $text ) {
+	return preg_replace_callback(
+		'/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/',
+		function ( $m ) {
+			return '<a href="' . esc_url( $m[2] ) . '">' . esc_html( $m[1] ) . '</a>';
+		},
+		esc_html( $text )
+	);
+}
+
+/**
+ * Replaces the sections of the "View details" popup with the localized
+ * readme-<locale>.txt (e.g. readme-de_DE.txt) when one exists. Falls back to
+ * another file of the same language (e.g. de_AT -> readme-de_DE.txt).
+ *
+ * @param object|null $info     Plugin info object of the update checker.
+ * @param mixed       $response Raw API response (unused).
+ * @return object|null
+ */
+function offline_mode_localize_plugin_info( $info, $response = null ) {
+	if ( ! is_object( $info ) || ! isset( $info->sections ) ) {
+		return $info;
+	}
+	$locale = determine_locale();
+	$file   = OFFLINE_MODE_DIR . 'readme-' . $locale . '.txt';
+	if ( ! is_readable( $file ) ) {
+		$same = glob( OFFLINE_MODE_DIR . 'readme-' . substr( $locale, 0, 2 ) . '_*.txt' );
+		if ( empty( $same ) ) {
+			return $info;
+		}
+		$file = $same[0];
+	}
+	$names = array(
+		'description'    => 'description',
+		'installation'   => 'installation',
+		'changelog'      => 'changelog',
+		'upgrade notice' => 'upgrade_notice',
+	);
+	$key   = '';
+	$buf   = array();
+	$out   = array();
+	foreach ( preg_split( '/\R/', (string) file_get_contents( $file ) ) as $line ) {
+		if ( preg_match( '/^==\s*(.+?)\s*==$/', $line, $m ) ) {
+			$name = strtolower( $m[1] );
+			$key  = isset( $names[ $name ] ) ? $names[ $name ] : '';
+			if ( $key ) {
+				$buf[ $key ] = array();
+			}
+			continue;
+		}
+		if ( $key ) {
+			$buf[ $key ][] = $line;
+		}
+	}
+	foreach ( $buf as $k => $lines ) {
+		$html = '';
+		$list = false;
+		foreach ( $lines as $l ) {
+			$l = trim( $l );
+			if ( preg_match( '/^(?:\*|\d+\.)\s+(.*)$/', $l, $m ) ) {
+				if ( ! $list ) {
+					$html .= '<ul>';
+					$list  = true;
+				}
+				$html .= '<li>' . offline_mode_readme_inline( $m[1] ) . '</li>';
+				continue;
+			}
+			if ( $list ) {
+				$html .= '</ul>';
+				$list  = false;
+			}
+			if ( preg_match( '/^=\s*(.+?)\s*=$/', $l, $m ) ) {
+				$html .= '<h4>' . esc_html( $m[1] ) . '</h4>';
+			} elseif ( '' !== $l ) {
+				$html .= '<p>' . offline_mode_readme_inline( $l ) . '</p>';
+			}
+		}
+		if ( $list ) {
+			$html .= '</ul>';
+		}
+		$out[ $k ] = $html;
+	}
+	$info->sections = array_merge( (array) $info->sections, $out );
+	return $info;
+}
 
 /**
  * Main plugin class.

@@ -2,15 +2,15 @@
 Contributors: michele64
 Tags: offline, maintenance
 Requires at least: 5.8
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Mette il sito offline: avviso nella barra di amministrazione, immagine di sfondo selezionabile e testo libero con link e-mail offuscato.
 
-== Descrizione ==
+== Description ==
 
 Semplice modalità offline: i visitatori vedono una pagina offline (HTTP 503), gli amministratori vedono il sito normalmente. Finché la modalità è attiva, nella barra di amministrazione compare un avviso rosso.
 
@@ -18,13 +18,19 @@ Semplice modalità offline: i visitatori vedono una pagina offline (HTTP 503), g
 * Testo libero con link e-mail offuscato: [email]nome@esempio.it[/email] oppure [email=nome@esempio.it]Testo del link[/email]
 * Aggiornamenti automatici tramite GitHub
 
-== Installazione ==
+== Installation ==
 
 1. Carica la cartella `wp-offline-mode` in `wp-content/plugins/`.
 2. Attiva il plugin.
 3. Configuralo in Impostazioni → Modalità offline.
 
 == Changelog ==
+
+= 1.1.2 =
+* Aggiunte traduzioni: spagnolo, portoghese (Brasile), olandese, polacco, giapponese e cinese (semplificato); «Tested up to» portato a WordPress 7.2.
+
+= 1.1.1 =
+* Correzione: «Testato fino a» portato a 7.1 (elimina l'avviso di compatibilità nei dettagli del plugin). Il popup dei dettagli mostra ora il file readme-<locale>.txt localizzato. Il controllo degli aggiornamenti viene eseguito solo nel backend e via cron (Plugin Update Checker 6.0); costante opzionale OFFLINE_MODE_GITHUB_TOKEN.
 
 = 1.1.0 =
 * Novità: pulsante nella barra dell'editor per inserire un link e-mail offuscato (indirizzo e testo del link facoltativo).

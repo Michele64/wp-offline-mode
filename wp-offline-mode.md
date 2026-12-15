@@ -1,6 +1,6 @@
 # wp-offline-mode
 
-**Version:** 1.1.0
+**Version:** 1.1.2
 
 Projektdokumentation zum WordPress-Plugin „Offline Mode“ (deutscher Name: „Offline-Modus“).
 
@@ -16,7 +16,15 @@ Projektdokumentation zum WordPress-Plugin „Offline Mode“ (deutscher Name: �
 
 ## Sprachen
 
-Ausgangssprache der UI-Texte ist Englisch (Textdomain `wp-offline-mode`). Übersetzungen liegen in `languages/`: `de_DE`, `da_DK`, `it_IT`, `fr_FR` (`.po` und `.mo`). `readme.txt` ist englisch, dazu `readme-<locale>.txt` für dieselben Sprachen.
+Ausgangssprache der UI-Texte ist Englisch (Textdomain `wp-offline-mode`). Übersetzungen liegen in `languages/`: `de_DE`, `da_DK`, `it_IT`, `fr_FR`, `es_ES`, `pt_BR`, `nl_NL`, `pl_PL`, `ja`, `zh_CN` (`.po` und `.mo`). `readme.txt` ist englisch, dazu `readme-<locale>.txt` für dieselben Sprachen.
+
+## Updater
+
+- Wird bei `init` (Priorität 20) nur im Backend und bei Cron initialisiert (Plugin Update Checker 6.0, `lib/plugin-update-checker/`).
+- Repository: `https://github.com/Michele64/wp-offline-mode/`, Branch `main`, Release-Assets aktiviert.
+- Optionale Konstante `OFFLINE_MODE_GITHUB_TOKEN` (Fine-grained PAT, Contents: read-only).
+- Ein Ergebnisfilter (`offline_mode_localize_plugin_info`) ersetzt die Abschnitte im Popup „Details ansehen“ durch `readme-<locale>.txt`, sonst durch eine Datei derselben Sprache.
+- `Tested up to` in `readme.txt` und allen `readme-<locale>.txt` immer auf die aktuelle WordPress-Version setzen (derzeit 7.1), sonst zeigt WordPress eine Kompatibilitätswarnung.
 
 ## Filter
 
@@ -33,7 +41,7 @@ wp-offline-mode/
 ├── assets/admin.js         Medienauswahl
 ├── assets/admin.css        Icon des Editor-Buttons
 ├── assets/tinymce-email.js TinyMCE-Plugin (E-Mail-Button)
-├── languages/              .pot, .po, .mo (de_DE, da_DK, it_IT, fr_FR)
+├── languages/              .pot, .po, .mo (de_DE, da_DK, it_IT, fr_FR, es_ES, pt_BR, nl_NL, pl_PL, ja, zh_CN)
 ├── lib/plugin-update-checker/
 ├── readme.txt              englisch, dazu readme-<locale>.txt
 ├── release.sh              Tag, Push, GitHub-Release
@@ -52,6 +60,12 @@ Schema `major.minor.patch` (x.0.0 / 0.x.0 / 0.0.x). Die aktuelle Version steht i
 `release.sh` liest die Version nur, prüft, dass alle Stellen übereinstimmen, und macht dann Commit, Tag, Push und GitHub-Release mit ZIP-Asset (`offline-mode-<version>.zip`, Ordner im ZIP: `wp-offline-mode`). Es ändert selbst keine Dateien.
 
 ## Changelog
+
+### 1.1.2
+- Neu: Übersetzungen für Spanisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Japanisch und Chinesisch samt lokalisierten `readme-<locale>.txt`; „Getestet bis“ auf WordPress 7.2.
+
+### 1.1.1
+- Fix: „Getestet bis“ auf 7.1 angehoben (Kompatibilitätswarnung entfernt). Das Details-Popup zeigt die lokalisierte `readme-<locale>.txt`. Update-Prüfung nur im Backend und per Cron (Plugin Update Checker 6.0), optionale Konstante `OFFLINE_MODE_GITHUB_TOKEN`.
 
 ### 1.1.0
 - Neu: Button „Verschleierten E-Mail-Link einfügen“ in der Editor-Leiste (Dialog mit Adresse und optionalem Linktext).

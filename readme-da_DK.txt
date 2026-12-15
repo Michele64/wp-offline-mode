@@ -2,15 +2,15 @@
 Contributors: michele64
 Tags: offline, maintenance
 Requires at least: 5.8
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Sætter hjemmesiden offline: besked i værktøjslinjen, valgfrit baggrundsbillede og fri tekst med sløret e-mail-link.
 
-== Beskrivelse ==
+== Description ==
 
 Simpel offlinetilstand: besøgende ser en offlineside (HTTP 503), administratorer ser hjemmesiden som normalt. En rød besked vises i værktøjslinjen, mens tilstanden er aktiv.
 
@@ -25,6 +25,12 @@ Simpel offlinetilstand: besøgende ser en offlineside (HTTP 503), administratore
 3. Konfigurer under Indstillinger → Offlinetilstand.
 
 == Changelog ==
+
+= 1.1.2 =
+* Tilføjet oversættelser: spansk, portugisisk (Brasilien), hollandsk, polsk, japansk og kinesisk (forenklet); „Tested up to“ hævet til WordPress 7.2.
+
+= 1.1.1 =
+* Rettelse: «Testet op til» hævet til 7.1 (fjerner kompatibilitetsadvarslen i plugin-detaljerne). Detaljevinduet viser nu den lokaliserede readme-<locale>.txt. Opdateringstjekket kører kun i backend og via cron (Plugin Update Checker 6.0); valgfri konstant OFFLINE_MODE_GITHUB_TOKEN.
 
 = 1.1.0 =
 * Nyt: knap i editorens værktøjslinje til at indsætte et sløret e-mail-link (adresse og valgfri linktekst).

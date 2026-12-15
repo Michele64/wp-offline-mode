@@ -1,0 +1,45 @@
+=== Tryb offline ===
+Contributors: michele64
+Tags: offline, maintenance
+Requires at least: 5.8
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 1.1.2
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Wyłącza witrynę z dostępu: komunikat na pasku administracyjnym, wybierany obraz tła i dowolny tekst z zaciemnionym linkiem e-mail.
+
+== Description ==
+
+Prosty tryb offline: odwiedzający widzą stronę offline (HTTP 503), a administratorzy widzą witrynę jak zwykle. Gdy tryb jest aktywny, na pasku administracyjnym pojawia się czerwony komunikat.
+
+* Obraz tła z biblioteki mediów
+* Dowolny tekst z zaciemnionym linkiem e-mail: [email]imie@example.com[/email] lub [email=imie@example.com]Tekst linku[/email]
+* Automatyczne aktualizacje przez GitHub
+
+== Installation ==
+
+1. Prześlij folder `wp-offline-mode` do `wp-content/plugins/`.
+2. Aktywuj wtyczkę.
+3. Skonfiguruj ją w Ustawienia → Tryb offline.
+
+== Changelog ==
+
+= 1.1.2 =
+* Dodano tłumaczenia: hiszpański, portugalski (Brazylia), niderlandzki, polski, japoński i chiński (uproszczony); „Przetestowano do” zaktualizowano do WordPress 7.2.
+
+= 1.1.1 =
+* Poprawka: „Przetestowano do” podniesiono do 7.1 (usuwa ostrzeżenie o kompatybilności w szczegółach wtyczki). Okno szczegółów pokazuje teraz zlokalizowany readme-<locale>.txt. Sprawdzanie aktualizacji działa tylko w panelu i przy cronie (Plugin Update Checker 6.0); opcjonalna stała OFFLINE_MODE_GITHUB_TOKEN.
+
+= 1.1.0 =
+* Nowość: przycisk na pasku narzędzi edytora tekstu do wstawiania zaciemnionego linku e-mail (adres i opcjonalny tekst linku).
+
+= 1.0.2 =
+* Zmieniono slug wtyczki na wp-offline-mode (folder, plik główny, domena tekstowa, repozytorium GitHub).
+
+= 1.0.1 =
+* Językiem źródłowym jest teraz angielski; niemiecki jest dostępny jako tłumaczenie.
+
+= 1.0.0 =
+* Pierwsze wydanie.

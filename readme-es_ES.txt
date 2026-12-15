@@ -1,0 +1,45 @@
+=== Modo sin conexión ===
+Contributors: michele64
+Tags: offline, maintenance
+Requires at least: 5.8
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 1.1.2
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Pone el sitio web fuera de línea: aviso en la barra de administración, imagen de fondo seleccionable y texto libre con un enlace de correo ofuscado.
+
+== Description ==
+
+Modo sin conexión sencillo: los visitantes ven una página de sitio fuera de línea (HTTP 503) y los administradores ven el sitio web como de costumbre. Mientras el modo está activo aparece un aviso rojo en la barra de administración.
+
+* Imagen de fondo de la biblioteca de medios
+* Texto libre con un enlace de correo ofuscado: [email]nombre@example.com[/email] o [email=nombre@example.com]Texto del enlace[/email]
+* Actualizaciones automáticas mediante GitHub
+
+== Installation ==
+
+1. Sube la carpeta `wp-offline-mode` a `wp-content/plugins/`.
+2. Activa el plugin.
+3. Configúralo en Ajustes → Modo sin conexión.
+
+== Changelog ==
+
+= 1.1.2 =
+* Añadidas traducciones al español, portugués (Brasil), neerlandés, polaco, japonés y chino (simplificado); «Probado hasta» actualizado a WordPress 7.2.
+
+= 1.1.1 =
+* Corrección: «Probado hasta» subido a 7.1 (elimina el aviso de compatibilidad en los detalles del plugin). La ventana de detalles ahora muestra el readme-<locale>.txt localizado. La comprobación de actualizaciones solo se ejecuta en el administrador y en cron (Plugin Update Checker 6.0); constante opcional OFFLINE_MODE_GITHUB_TOKEN.
+
+= 1.1.0 =
+* Nuevo: botón en la barra de herramientas del editor de texto para insertar un enlace de correo ofuscado (dirección y texto de enlace opcional).
+
+= 1.0.2 =
+* Slug del plugin renombrado a wp-offline-mode (carpeta, archivo principal, dominio de texto, repositorio de GitHub).
+
+= 1.0.1 =
+* El idioma de origen es ahora el inglés; el alemán se ofrece como traducción.
+
+= 1.0.0 =
+* Primera versión.

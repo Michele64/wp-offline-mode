@@ -1,0 +1,78 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: wp-offline-mode\n"
+"Last-Translator: Michele Chesi\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Background image"
+msgstr "背景图片"
+
+msgid "Choose background image"
+msgstr "选择背景图片"
+
+msgid "Email address"
+msgstr "电子邮件地址"
+
+msgid "Enable offline mode"
+msgstr "启用离线模式"
+
+msgid "Heading"
+msgstr "标题"
+
+msgid "Insert obfuscated email link"
+msgstr "插入混淆的邮件链接"
+
+msgid "Link text (optional, otherwise the address is shown)"
+msgstr "链接文字(可选,否则显示邮件地址)"
+
+msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
+msgstr "混淆电子邮件地址:[email]name@example.com[/email] 或 [email=name@example.com]链接文字[/email]"
+
+msgid "Offline Mode"
+msgstr "离线模式"
+
+msgid "Offline mode active"
+msgstr "离线模式已启用"
+
+msgid "Open preview"
+msgstr "打开预览"
+
+msgid "Please enter a valid email address."
+msgstr "请输入有效的电子邮件地址。"
+
+msgid "Remove image"
+msgstr "移除图片"
+
+msgid "Select image"
+msgstr "选择图片"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link."
+msgstr "让网站离线:管理栏提示、可选择的背景图片,以及带混淆邮件链接的自由文本。"
+
+msgid "Text"
+msgstr "文本"
+
+msgid "This website is temporarily unavailable. Please try again later."
+msgstr "本网站暂时无法访问。请稍后再试。"
+
+msgid "Turn off offline mode"
+msgstr "关闭离线模式"
+
+msgid "Use image"
+msgstr "使用图片"
+
+msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."
+msgstr "访问者会看到离线页面(HTTP 503)。管理员仍可像往常一样看到网站。"
+
+msgid "We'll be right back"
+msgstr "我们马上回来"
+
+msgid "You do not have permission to do this."
+msgstr "您没有执行此操作的权限。"

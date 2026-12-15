@@ -1,0 +1,78 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: wp-offline-mode\n"
+"Last-Translator: Michele Chesi\n"
+"Language: pl_PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Background image"
+msgstr "Obraz tła"
+
+msgid "Choose background image"
+msgstr "Wybierz obraz tła"
+
+msgid "Email address"
+msgstr "Adres e-mail"
+
+msgid "Enable offline mode"
+msgstr "Włącz tryb offline"
+
+msgid "Heading"
+msgstr "Nagłówek"
+
+msgid "Insert obfuscated email link"
+msgstr "Wstaw zaciemniony link e-mail"
+
+msgid "Link text (optional, otherwise the address is shown)"
+msgstr "Tekst linku (opcjonalnie, w przeciwnym razie wyświetlany jest adres)"
+
+msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
+msgstr "Zaciemnij adres e-mail: [email]imie@example.com[/email] lub [email=imie@example.com]Tekst linku[/email]"
+
+msgid "Offline Mode"
+msgstr "Tryb offline"
+
+msgid "Offline mode active"
+msgstr "Tryb offline aktywny"
+
+msgid "Open preview"
+msgstr "Otwórz podgląd"
+
+msgid "Please enter a valid email address."
+msgstr "Podaj prawidłowy adres e-mail."
+
+msgid "Remove image"
+msgstr "Usuń obraz"
+
+msgid "Select image"
+msgstr "Wybierz obraz"
+
+msgid "Settings"
+msgstr "Ustawienia"
+
+msgid "Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link."
+msgstr "Wyłącza witrynę z dostępu: komunikat na pasku administracyjnym, wybierany obraz tła i dowolny tekst z zaciemnionym linkiem e-mail."
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "This website is temporarily unavailable. Please try again later."
+msgstr "Ta witryna jest tymczasowo niedostępna. Spróbuj ponownie później."
+
+msgid "Turn off offline mode"
+msgstr "Wyłącz tryb offline"
+
+msgid "Use image"
+msgstr "Użyj obrazu"
+
+msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."
+msgstr "Odwiedzający widzą stronę offline (HTTP 503). Administratorzy nadal widzą witrynę jak zwykle."
+
+msgid "We'll be right back"
+msgstr "Zaraz wracamy"
+
+msgid "You do not have permission to do this."
+msgstr "Nie masz uprawnień do wykonania tej czynności."

@@ -1,0 +1,78 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: wp-offline-mode\n"
+"Last-Translator: Michele Chesi\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Background image"
+msgstr "Achtergrondafbeelding"
+
+msgid "Choose background image"
+msgstr "Achtergrondafbeelding kiezen"
+
+msgid "Email address"
+msgstr "E-mailadres"
+
+msgid "Enable offline mode"
+msgstr "Offlinemodus inschakelen"
+
+msgid "Heading"
+msgstr "Kop"
+
+msgid "Insert obfuscated email link"
+msgstr "Versluierde e-maillink invoegen"
+
+msgid "Link text (optional, otherwise the address is shown)"
+msgstr "Linktekst (optioneel, anders wordt het adres getoond)"
+
+msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
+msgstr "Een e-mailadres versluieren: [email]naam@example.com[/email] of [email=naam@example.com]Linktekst[/email]"
+
+msgid "Offline Mode"
+msgstr "Offlinemodus"
+
+msgid "Offline mode active"
+msgstr "Offlinemodus actief"
+
+msgid "Open preview"
+msgstr "Voorbeeld openen"
+
+msgid "Please enter a valid email address."
+msgstr "Voer een geldig e-mailadres in."
+
+msgid "Remove image"
+msgstr "Afbeelding verwijderen"
+
+msgid "Select image"
+msgstr "Afbeelding selecteren"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link."
+msgstr "Zet de website offline: melding in de beheerbalk, selecteerbare achtergrondafbeelding en vrije tekst met een versluierde e-maillink."
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "This website is temporarily unavailable. Please try again later."
+msgstr "Deze website is tijdelijk niet beschikbaar. Probeer het later opnieuw."
+
+msgid "Turn off offline mode"
+msgstr "Offlinemodus uitschakelen"
+
+msgid "Use image"
+msgstr "Afbeelding gebruiken"
+
+msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."
+msgstr "Bezoekers zien de offlinepagina (HTTP 503). Beheerders zien de website gewoon zoals altijd."
+
+msgid "We'll be right back"
+msgstr "We zijn zo terug"
+
+msgid "You do not have permission to do this."
+msgstr "Je hebt hiervoor geen toestemming."

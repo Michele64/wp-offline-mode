@@ -1,0 +1,78 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: wp-offline-mode\n"
+"Last-Translator: Michele Chesi\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Background image"
+msgstr "背景画像"
+
+msgid "Choose background image"
+msgstr "背景画像を選択"
+
+msgid "Email address"
+msgstr "メールアドレス"
+
+msgid "Enable offline mode"
+msgstr "オフラインモードを有効にする"
+
+msgid "Heading"
+msgstr "見出し"
+
+msgid "Insert obfuscated email link"
+msgstr "難読化したメールリンクを挿入"
+
+msgid "Link text (optional, otherwise the address is shown)"
+msgstr "リンクテキスト(任意。空欄の場合はアドレスが表示されます)"
+
+msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
+msgstr "メールアドレスを難読化: [email]name@example.com[/email] または [email=name@example.com]リンクテキスト[/email]"
+
+msgid "Offline Mode"
+msgstr "オフラインモード"
+
+msgid "Offline mode active"
+msgstr "オフラインモード有効"
+
+msgid "Open preview"
+msgstr "プレビューを開く"
+
+msgid "Please enter a valid email address."
+msgstr "有効なメールアドレスを入力してください。"
+
+msgid "Remove image"
+msgstr "画像を削除"
+
+msgid "Select image"
+msgstr "画像を選択"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link."
+msgstr "ウェブサイトをオフラインにします。管理バーのお知らせ、選択可能な背景画像、難読化されたメールリンク付きの自由テキストを備えています。"
+
+msgid "Text"
+msgstr "テキスト"
+
+msgid "This website is temporarily unavailable. Please try again later."
+msgstr "このウェブサイトは一時的にご利用いただけません。しばらくしてからもう一度お試しください。"
+
+msgid "Turn off offline mode"
+msgstr "オフラインモードをオフにする"
+
+msgid "Use image"
+msgstr "画像を使用"
+
+msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."
+msgstr "訪問者にはオフラインページ(HTTP 503)が表示されます。管理者は引き続き通常どおりサイトを見ることができます。"
+
+msgid "We'll be right back"
+msgstr "まもなく再開します"
+
+msgid "You do not have permission to do this."
+msgstr "この操作を行う権限がありません。"

@@ -1,0 +1,45 @@
+=== Modo offline ===
+Contributors: michele64
+Tags: offline, maintenance
+Requires at least: 5.8
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 1.1.2
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Coloca o site offline: aviso na barra de administração, imagem de fundo selecionável e texto livre com um link de e-mail ofuscado.
+
+== Description ==
+
+Modo offline simples: os visitantes veem uma página offline (HTTP 503) e os administradores veem o site normalmente. Um aviso vermelho aparece na barra de administração enquanto o modo estiver ativo.
+
+* Imagem de fundo da biblioteca de mídia
+* Texto livre com um link de e-mail ofuscado: [email]nome@example.com[/email] ou [email=nome@example.com]Texto do link[/email]
+* Atualizações automáticas via GitHub
+
+== Installation ==
+
+1. Envie a pasta `wp-offline-mode` para `wp-content/plugins/`.
+2. Ative o plugin.
+3. Configure-o em Configurações → Modo offline.
+
+== Changelog ==
+
+= 1.1.2 =
+* Adicionadas traduções para espanhol, português (Brasil), holandês, polonês, japonês e chinês (simplificado); “Testado até” atualizado para o WordPress 7.2.
+
+= 1.1.1 =
+* Correção: “Testado até” elevado para 7.1 (remove o aviso de compatibilidade nos detalhes do plugin). O popup de detalhes agora mostra o readme-<locale>.txt localizado. A verificação de atualizações só é executada no admin e no cron (Plugin Update Checker 6.0); constante opcional OFFLINE_MODE_GITHUB_TOKEN.
+
+= 1.1.0 =
+* Novo: botão na barra de ferramentas do editor de texto para inserir um link de e-mail ofuscado (endereço e texto do link opcional).
+
+= 1.0.2 =
+* Slug do plugin renomeado para wp-offline-mode (pasta, arquivo principal, text domain, repositório do GitHub).
+
+= 1.0.1 =
+* O idioma de origem agora é o inglês; o alemão é fornecido como tradução.
+
+= 1.0.0 =
+* Versão inicial.

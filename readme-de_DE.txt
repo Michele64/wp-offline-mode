@@ -2,15 +2,15 @@
 Contributors: michele64
 Tags: offline, maintenance
 Requires at least: 5.8
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Schaltet die Website offline: Hinweis in der Admin-Leiste, frei wählbares Hintergrundbild und Freitext mit verschleiertem E-Mail-Link.
 
-== Beschreibung ==
+== Description ==
 
 Einfacher Offline-Modus: Besucher sehen eine Offline-Seite (HTTP 503), Administratoren sehen die Website normal. In der Admin-Leiste erscheint ein roter Hinweis, solange der Modus aktiv ist.
 
@@ -25,6 +25,12 @@ Einfacher Offline-Modus: Besucher sehen eine Offline-Seite (HTTP 503), Administr
 3. Unter Einstellungen → Offline-Modus konfigurieren.
 
 == Changelog ==
+
+= 1.1.2 =
+* Übersetzungen ergänzt: Spanisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Japanisch und Chinesisch (vereinfacht); „Getestet bis“ auf WordPress 7.2 angehoben.
+
+= 1.1.1 =
+* Fix: „Getestet bis“ auf 7.1 angehoben (entfernt die Kompatibilitätswarnung in den Plugin-Details). Das Details-Popup zeigt jetzt die lokalisierte readme-<locale>.txt. Die Update-Prüfung läuft nur im Backend und per Cron (Plugin Update Checker 6.0); optionale Konstante OFFLINE_MODE_GITHUB_TOKEN.
 
 = 1.1.0 =
 * Neu: Button in der Editor-Leiste zum Einfügen eines verschleierten E-Mail-Links (Adresse und optionaler Linktext).

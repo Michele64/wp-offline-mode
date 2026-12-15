@@ -2,9 +2,9 @@
 Contributors: michele64
 Tags: offline, maintenance
 Requires at least: 5.8
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,12 @@ Mode hors ligne simple : les visiteurs voient une page hors ligne (HTTP 503), le
 3. Configurez-le sous Réglages → Mode hors ligne.
 
 == Changelog ==
+
+= 1.1.2 =
+* Ajout de traductions : espagnol, portugais (Brésil), néerlandais, polonais, japonais et chinois (simplifié) ; « Tested up to » passé à WordPress 7.2.
+
+= 1.1.1 =
+* Correction : « Testé jusqu'à » passé à 7.1 (supprime l'avertissement de compatibilité dans les détails de l'extension). La fenêtre de détails affiche désormais le readme-<locale>.txt localisé. La recherche de mises à jour ne s'exécute que dans l'administration et via cron (Plugin Update Checker 6.0) ; constante facultative OFFLINE_MODE_GITHUB_TOKEN.
 
 = 1.1.0 =
 * Nouveau : bouton dans la barre de l'éditeur pour insérer un lien e-mail masqué (adresse et texte du lien facultatif).
