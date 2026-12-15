@@ -1,76 +1,87 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Offline Mode 1.1.0\n"
+"Project-Id-Version: wp-offline-mode\n"
+"Last-Translator: Michele Chesi\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Language: de_DE\n"
 
-msgid "Offline Mode"
-msgstr "Offline-Modus"
-
-msgid "Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link."
-msgstr "Schaltet die Website offline: Hinweis in der Admin-Leiste, frei wählbares Hintergrundbild und Freitext mit verschleiertem E-Mail-Link."
-
-msgid "Offline mode active"
-msgstr "Offline-Modus aktiv"
-
-msgid "Settings"
-msgstr "Einstellungen"
-
-msgid "Turn off offline mode"
-msgstr "Offline-Modus ausschalten"
-
-msgid "Enable offline mode"
-msgstr "Offline-Modus aktivieren"
-
-msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."
-msgstr "Besucher sehen die Offline-Seite (HTTP 503). Administratoren sehen die Website weiterhin normal."
-
-msgid "Heading"
-msgstr "Überschrift"
-
-msgid "Text"
-msgstr "Text"
-
-msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
-msgstr "E-Mail-Adresse verschleiern: [email]name@beispiel.de[/email] oder [email=name@beispiel.de]Linktext[/email]"
+msgid "Add hidden decoy email links that only spam bots can see"
+msgstr "Versteckte Köder-E-Mail-Links einfügen, die nur Spam-Bots sehen"
 
 msgid "Background image"
 msgstr "Hintergrundbild"
 
-msgid "Select image"
-msgstr "Bild auswählen"
-
-msgid "Remove image"
-msgstr "Bild entfernen"
-
-msgid "Open preview"
-msgstr "Vorschau öffnen"
-
-msgid "We'll be right back"
-msgstr "Wir sind gleich wieder da"
-
-msgid "This website is temporarily unavailable. Please try again later."
-msgstr "Diese Website ist vorübergehend nicht erreichbar. Bitte versuchen Sie es später noch einmal."
-
 msgid "Choose background image"
 msgstr "Hintergrundbild wählen"
 
-msgid "Use image"
-msgstr "Bild verwenden"
-
-msgid "You do not have permission to do this."
-msgstr "Dazu fehlt die Berechtigung."
-
-msgid "Insert obfuscated email link"
-msgstr "Verschleierten E-Mail-Link einfügen"
+msgid "Decoy address (optional, default: spam-trap@your-domain)"
+msgstr "Köder-Adresse (optional, Standard: spam-trap@ihre-domain)"
 
 msgid "Email address"
 msgstr "E-Mail-Adresse"
 
+msgid "Enable offline mode"
+msgstr "Offline-Modus aktivieren"
+
+msgid "Heading"
+msgstr "Überschrift"
+
+msgid "Honeypot"
+msgstr "Honeypot"
+
+msgid "Insert obfuscated email link"
+msgstr "Verschleierten E-Mail-Link einfügen"
+
 msgid "Link text (optional, otherwise the address is shown)"
 msgstr "Linktext (optional, sonst wird die Adresse angezeigt)"
 
+msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
+msgstr "E-Mail-Adresse verschleiern: [email]name@beispiel.de[/email] oder [email=name@beispiel.de]Linktext[/email]"
+
+msgid "Offline Mode"
+msgstr "Offline-Modus"
+
+msgid "Offline mode active"
+msgstr "Offline-Modus aktiv"
+
+msgid "Open preview"
+msgstr "Vorschau öffnen"
+
 msgid "Please enter a valid email address."
 msgstr "Bitte eine gültige E-Mail-Adresse eingeben."
+
+msgid "Remove image"
+msgstr "Bild entfernen"
+
+msgid "Select image"
+msgstr "Bild auswählen"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link."
+msgstr "Schaltet die Website offline: Hinweis in der Admin-Leiste, frei wählbares Hintergrundbild und Freitext mit verschleiertem E-Mail-Link."
+
+msgid "Text"
+msgstr "Text"
+
+msgid "This website is temporarily unavailable. Please try again later."
+msgstr "Diese Website ist vorübergehend nicht erreichbar. Bitte versuchen Sie es später noch einmal."
+
+msgid "Turn off offline mode"
+msgstr "Offline-Modus ausschalten"
+
+msgid "Use image"
+msgstr "Bild verwenden"
+
+msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."
+msgstr "Besucher sehen die Offline-Seite (HTTP 503). Administratoren sehen die Website weiterhin normal."
+
+msgid "We'll be right back"
+msgstr "Wir sind gleich wieder da"
+
+msgid "You do not have permission to do this."
+msgstr "Dazu fehlt die Berechtigung."

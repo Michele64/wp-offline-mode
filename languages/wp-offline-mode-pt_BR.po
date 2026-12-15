@@ -8,11 +8,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Add hidden decoy email links that only spam bots can see"
+msgstr "Adicionar links de e-mail isca ocultos que apenas bots de spam enxergam"
+
 msgid "Background image"
 msgstr "Imagem de fundo"
 
 msgid "Choose background image"
 msgstr "Escolher imagem de fundo"
+
+msgid "Decoy address (optional, default: spam-trap@your-domain)"
+msgstr "Endereço isca (opcional, padrão: spam-trap@seu-dominio)"
 
 msgid "Email address"
 msgstr "Endereço de e-mail"
@@ -22,6 +28,9 @@ msgstr "Ativar o modo offline"
 
 msgid "Heading"
 msgstr "Título"
+
+msgid "Honeypot"
+msgstr "Honeypot"
 
 msgid "Insert obfuscated email link"
 msgstr "Inserir link de e-mail ofuscado"

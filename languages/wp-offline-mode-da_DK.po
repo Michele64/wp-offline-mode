@@ -1,76 +1,87 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Offline Mode 1.1.0\n"
+"Project-Id-Version: wp-offline-mode\n"
+"Last-Translator: Michele Chesi\n"
+"Language: da_DK\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Language: da_DK\n"
 
-msgid "Offline Mode"
-msgstr "Offlinetilstand"
-
-msgid "Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link."
-msgstr "Sætter hjemmesiden offline: besked i værktøjslinjen, valgfrit baggrundsbillede og fri tekst med sløret e-mail-link."
-
-msgid "Offline mode active"
-msgstr "Offlinetilstand aktiv"
-
-msgid "Settings"
-msgstr "Indstillinger"
-
-msgid "Turn off offline mode"
-msgstr "Slå offlinetilstand fra"
-
-msgid "Enable offline mode"
-msgstr "Aktivér offlinetilstand"
-
-msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."
-msgstr "Besøgende ser offlinesiden (HTTP 503). Administratorer ser stadig hjemmesiden som normalt."
-
-msgid "Heading"
-msgstr "Overskrift"
-
-msgid "Text"
-msgstr "Tekst"
-
-msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
-msgstr "Slør en e-mailadresse: [email]navn@eksempel.dk[/email] eller [email=navn@eksempel.dk]Linktekst[/email]"
+msgid "Add hidden decoy email links that only spam bots can see"
+msgstr "Tilføj skjulte lokke-e-mail-links, som kun spambots kan se"
 
 msgid "Background image"
 msgstr "Baggrundsbillede"
 
-msgid "Select image"
-msgstr "Vælg billede"
-
-msgid "Remove image"
-msgstr "Fjern billede"
-
-msgid "Open preview"
-msgstr "Åbn forhåndsvisning"
-
-msgid "We'll be right back"
-msgstr "Vi er straks tilbage"
-
-msgid "This website is temporarily unavailable. Please try again later."
-msgstr "Denne hjemmeside er midlertidigt utilgængelig. Prøv igen senere."
-
 msgid "Choose background image"
 msgstr "Vælg baggrundsbillede"
 
-msgid "Use image"
-msgstr "Brug billede"
-
-msgid "You do not have permission to do this."
-msgstr "Du har ikke tilladelse til dette."
-
-msgid "Insert obfuscated email link"
-msgstr "Indsæt sløret e-mail-link"
+msgid "Decoy address (optional, default: spam-trap@your-domain)"
+msgstr "Lokkeadresse (valgfri, standard: spam-trap@dit-domæne)"
 
 msgid "Email address"
 msgstr "E-mailadresse"
 
+msgid "Enable offline mode"
+msgstr "Aktivér offlinetilstand"
+
+msgid "Heading"
+msgstr "Overskrift"
+
+msgid "Honeypot"
+msgstr "Honeypot"
+
+msgid "Insert obfuscated email link"
+msgstr "Indsæt sløret e-mail-link"
+
 msgid "Link text (optional, otherwise the address is shown)"
 msgstr "Linktekst (valgfri, ellers vises adressen)"
 
+msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
+msgstr "Slør en e-mailadresse: [email]navn@eksempel.dk[/email] eller [email=navn@eksempel.dk]Linktekst[/email]"
+
+msgid "Offline Mode"
+msgstr "Offlinetilstand"
+
+msgid "Offline mode active"
+msgstr "Offlinetilstand aktiv"
+
+msgid "Open preview"
+msgstr "Åbn forhåndsvisning"
+
 msgid "Please enter a valid email address."
 msgstr "Angiv en gyldig e-mailadresse."
+
+msgid "Remove image"
+msgstr "Fjern billede"
+
+msgid "Select image"
+msgstr "Vælg billede"
+
+msgid "Settings"
+msgstr "Indstillinger"
+
+msgid "Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link."
+msgstr "Sætter hjemmesiden offline: besked i værktøjslinjen, valgfrit baggrundsbillede og fri tekst med sløret e-mail-link."
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "This website is temporarily unavailable. Please try again later."
+msgstr "Denne hjemmeside er midlertidigt utilgængelig. Prøv igen senere."
+
+msgid "Turn off offline mode"
+msgstr "Slå offlinetilstand fra"
+
+msgid "Use image"
+msgstr "Brug billede"
+
+msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."
+msgstr "Besøgende ser offlinesiden (HTTP 503). Administratorer ser stadig hjemmesiden som normalt."
+
+msgid "We'll be right back"
+msgstr "Vi er straks tilbage"
+
+msgid "You do not have permission to do this."
+msgstr "Du har ikke tilladelse til dette."

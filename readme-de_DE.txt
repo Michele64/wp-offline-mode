@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,12 @@ Einfacher Offline-Modus: Besucher sehen eine Offline-Seite (HTTP 503), Administr
 3. Unter Einstellungen → Offline-Modus konfigurieren.
 
 == Changelog ==
+
+= 1.2.1 =
+* Einstellungsseite: Die Beschriftungen sind jetzt an ihren Feldern ausgerichtet.
+
+= 1.2.0 =
+* Neu: Honeypot. Die Offline-Seite enthält einen versteckten Köder-E-Mail-Link, den nur Spam-Bots lesen (standardmäßig aktiv; optionale eigene Köder-Adresse, Standard spam-trap@ihre-domain).
 
 = 1.1.5 =
 * Der E-Mail-Button im Editor zeigt jetzt ein Brief-Symbol statt eines „@“.

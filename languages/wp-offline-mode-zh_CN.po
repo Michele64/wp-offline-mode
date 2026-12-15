@@ -8,11 +8,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Add hidden decoy email links that only spam bots can see"
+msgstr "添加仅垃圾邮件机器人可见的隐藏诱饵邮件链接"
+
 msgid "Background image"
 msgstr "背景图片"
 
 msgid "Choose background image"
 msgstr "选择背景图片"
+
+msgid "Decoy address (optional, default: spam-trap@your-domain)"
+msgstr "诱饵地址(可选,默认:spam-trap@您的域名)"
 
 msgid "Email address"
 msgstr "电子邮件地址"
@@ -22,6 +28,9 @@ msgstr "启用离线模式"
 
 msgid "Heading"
 msgstr "标题"
+
+msgid "Honeypot"
+msgstr "蜜罐"
 
 msgid "Insert obfuscated email link"
 msgstr "插入混淆的邮件链接"

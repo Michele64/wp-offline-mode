@@ -1,6 +1,6 @@
 # wp-offline-mode
 
-**Version:** 1.1.5
+**Version:** 1.2.1
 
 Projektdokumentation zum WordPress-Plugin „Offline Mode“ (deutscher Name: „Offline-Modus“).
 
@@ -11,6 +11,7 @@ Projektdokumentation zum WordPress-Plugin „Offline Mode“ (deutscher Name: �
 - `wp-login.php`, `wp-admin`, REST-API, Cron und AJAX sind nicht betroffen.
 - Admin-Leisten-Eintrag `offline-mode` (rot) für Nutzer mit `manage_options`, solange der Modus aktiv ist. Untermenü: Einstellungen, Ausschalten (per Nonce gesicherter Aufruf `admin-post.php?action=offline_mode_disable`).
 - Vorschau: `/?offline-mode-preview=1` (nur für Nutzer mit Bypass-Recht).
+- Honeypot: Die Offline-Seite enthält einen versteckten Köder-Link (`mailto:`, per CSS außerhalb des Bildschirms, `aria-hidden`, `tabindex=-1`, `rel=nofollow`), den nur E-Mail-Sammler lesen. Standardmäßig an; Option `honeypot` und optional `honeypot_email`, Standardadresse `spam-trap@<domain>`. Auf dieser Adresse eingehende Mails stammen von Bots.
 - Editor-Leiste: `assets/editor-email.js` fügt dem Editor `offline_mode_text` per `tinymce.on('AddEditor')` den Button `offline_mode_email` hinzu (Brief-Symbol als eingebettetes SVG, damit er ohne Icon-Schrift sichtbar bleibt). Er öffnet einen Dialog mit Adresse und optionalem Linktext und fügt den `[email]`-Tag ein. Im Text-Tab gibt es zusätzlich den Quicktags-Button „@ email“. Kein PHP-Filter nötig.
 - Der Text läuft durch `wp_kses_post()` und `wpautop()`; `[email]…[/email]`-Tags werden durch einen mit `antispambot()` verschleierten `mailto:`-Link ersetzt.
 
@@ -59,6 +60,14 @@ Schema `major.minor.patch` (x.0.0 / 0.x.0 / 0.0.x). Die aktuelle Version steht i
 `release.sh` liest die Version nur, prüft, dass alle Stellen übereinstimmen, und macht dann Commit, Tag, Push und GitHub-Release mit ZIP-Asset (`offline-mode-<version>.zip`, Ordner im ZIP: `wp-offline-mode`). Es ändert selbst keine Dateien.
 
 ## Changelog
+
+### 1.2.1
+
+- Einstellungsseite: Labels und Felder sauber ausgerichtet (kleines Inline-CSS mit Klasse `om-table`).
+
+### 1.2.0
+
+- Neu: Honeypot (versteckter Köder-E-Mail-Link auf der Offline-Seite, Einstellung und optionale eigene Köder-Adresse; 3 neue übersetzbare Strings in allen 10 Sprachen).
 
 ### 1.1.5
 

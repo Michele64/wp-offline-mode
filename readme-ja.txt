@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,12 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 設定 → オフラインモード で設定します。
 
 == Changelog ==
+
+= 1.2.1 =
+* 設定ページ: ラベルがそれぞれの入力欄に揃うようになりました。
+
+= 1.2.0 =
+* 新機能: ハニーポット。オフラインページに、スパムボットだけが読み取る非表示のおとりメールリンクを含めます(デフォルトで有効。おとりアドレスは任意で指定可能、デフォルトは spam-trap@あなたのドメイン)。
 
 = 1.1.5 =
 * エディターのメールボタンに「@」ではなく封筒アイコンが表示されるようになりました。

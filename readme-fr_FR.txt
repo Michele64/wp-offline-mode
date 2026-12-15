@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,12 @@ Mode hors ligne simple : les visiteurs voient une page hors ligne (HTTP 503), le
 3. Configurez-le sous Réglages → Mode hors ligne.
 
 == Changelog ==
+
+= 1.2.1 =
+* Page de réglages : les libellés sont désormais alignés avec leurs champs.
+
+= 1.2.0 =
+* Nouveau : honeypot. La page hors ligne contient un lien e-mail leurre caché que seuls les robots de spam lisent (activé par défaut ; adresse leurre personnalisable, par défaut spam-trap@votre-domaine).
 
 = 1.1.5 =
 * Le bouton e-mail de l'éditeur affiche désormais une icône d'enveloppe au lieu d'un « @ ».

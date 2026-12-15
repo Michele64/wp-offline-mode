@@ -3,7 +3,7 @@
  * Plugin Name:       Offline Mode
  * Plugin URI:        https://github.com/Michele64/wp-offline-mode
  * Description:       Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link.
- * Version:           1.1.5
+ * Version:           1.2.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OFFLINE_MODE_VERSION', '1.1.5' );
+define( 'OFFLINE_MODE_VERSION', '1.2.1' );
 define( 'OFFLINE_MODE_FILE', __FILE__ );
 define( 'OFFLINE_MODE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OFFLINE_MODE_URL', plugin_dir_url( __FILE__ ) );
@@ -191,7 +191,29 @@ final class Offline_Mode {
 			'headline' => __( 'We\'ll be right back', 'wp-offline-mode' ),
 			'text'     => __( 'This website is temporarily unavailable. Please try again later.', 'wp-offline-mode' ),
 			'image_id' => 0,
+			'honeypot' => 1,
+			'honeypot_email' => '',
 		);
+	}
+
+	/**
+	 * Address of the hidden decoy link (honeypot for email harvesters).
+	 *
+	 * @return string Empty string if the honeypot is disabled.
+	 */
+	public static function honeypot_address() {
+		$s = self::get_settings();
+		if ( empty( $s['honeypot'] ) ) {
+			return '';
+		}
+		$email = sanitize_email( (string) $s['honeypot_email'] );
+		if ( is_email( $email ) ) {
+			return $email;
+		}
+		$host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+		$host = preg_replace( '/^www\./i', '', $host );
+		$email = sanitize_email( 'spam-trap@' . $host );
+		return is_email( $email ) ? $email : '';
 	}
 
 	public static function get_settings() {
@@ -258,6 +280,7 @@ final class Offline_Mode {
 	.om-card p{margin:0 0 1em}
 	.om-card p:last-child{margin-bottom:0}
 	.om-card a{color:#2271b1}
+	.om-hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 </style>
 <?php if ( $image ) : ?>
 <style>body{background-image:url("<?php echo esc_url( $image ); ?>")}</style>
@@ -269,6 +292,11 @@ final class Offline_Mode {
 			<h1><?php echo esc_html( $headline ); ?></h1>
 		<?php endif; ?>
 		<?php echo self::render_text( $settings['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in render_text(). ?>
+		<?php $trap = self::honeypot_address(); ?>
+		<?php if ( '' !== $trap ) : ?>
+			<?php /* Honeypot: hidden decoy link, only email harvesters read it. */ ?>
+			<div class="om-hp" aria-hidden="true"><a href="mailto:<?php echo esc_attr( $trap ); ?>" tabindex="-1" rel="nofollow"><?php echo esc_html( $trap ); ?></a></div>
+		<?php endif; ?>
 	</main>
 </body>
 </html>
@@ -409,6 +437,8 @@ final class Offline_Mode {
 			'headline' => sanitize_text_field( $input['headline'] ?? '' ),
 			'text'     => wp_kses_post( $input['text'] ?? '' ),
 			'image_id' => absint( $input['image_id'] ?? 0 ),
+			'honeypot' => empty( $input['honeypot'] ) ? 0 : 1,
+			'honeypot_email' => is_email( sanitize_email( $input['honeypot_email'] ?? '' ) ) ? sanitize_email( $input['honeypot_email'] ) : '',
 		);
 	}
 
@@ -444,7 +474,17 @@ final class Offline_Mode {
 			<h1><?php esc_html_e( 'Offline Mode', 'wp-offline-mode' ); ?></h1>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'offline_mode' ); ?>
-				<table class="form-table" role="presentation">
+				<style>
+					/* Align every label with the top of its control. */
+					.om-table th,.om-table td{vertical-align:top;padding:15px 10px 15px 0}
+					.om-table th{line-height:30px;padding-top:15px}
+					.om-table th.om-top{line-height:1.4;padding-top:15px}
+					.om-table td label{display:inline-block;line-height:30px}
+					.om-table td input[type=checkbox]{margin-top:0;vertical-align:middle}
+					.om-table td .description{margin-top:4px}
+					.om-table td #om-image-preview{margin-top:0}
+				</style>
+				<table class="form-table om-table" role="presentation">
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Enable offline mode', 'wp-offline-mode' ); ?></th>
 						<td>
@@ -478,7 +518,15 @@ final class Offline_Mode {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Background image', 'wp-offline-mode' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Honeypot', 'wp-offline-mode' ); ?></th>
+						<td>
+							<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[honeypot]" value="1" <?php checked( ! empty( $s['honeypot'] ) ); ?>> <?php esc_html_e( 'Add hidden decoy email links that only spam bots can see', 'wp-offline-mode' ); ?></label><br>
+							<input type="email" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[honeypot_email]" value="<?php echo esc_attr( $s['honeypot_email'] ); ?>" placeholder="spam-trap@example.com">
+							<p class="description"><?php esc_html_e( 'Decoy address (optional, default: spam-trap@your-domain)', 'wp-offline-mode' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row" class="om-top"><?php esc_html_e( 'Background image', 'wp-offline-mode' ); ?></th>
 						<td>
 							<input type="hidden" id="om-image-id" name="<?php echo esc_attr( self::OPTION ); ?>[image_id]" value="<?php echo esc_attr( (int) $s['image_id'] ); ?>">
 							<div id="om-image-preview" style="margin-bottom:10px;<?php echo $img_url ? '' : 'display:none;'; ?>">

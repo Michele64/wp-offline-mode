@@ -1,75 +1,86 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Offline Mode 1.1.0\n"
+"Project-Id-Version: wp-offline-mode\n"
+"Last-Translator: Michele Chesi\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Offline Mode"
-msgstr ""
-
-msgid "Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link."
-msgstr ""
-
-msgid "Offline mode active"
-msgstr ""
-
-msgid "Settings"
-msgstr ""
-
-msgid "Turn off offline mode"
-msgstr ""
-
-msgid "Enable offline mode"
-msgstr ""
-
-msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."
-msgstr ""
-
-msgid "Heading"
-msgstr ""
-
-msgid "Text"
-msgstr ""
-
-msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
+msgid "Add hidden decoy email links that only spam bots can see"
 msgstr ""
 
 msgid "Background image"
 msgstr ""
 
-msgid "Select image"
-msgstr ""
-
-msgid "Remove image"
-msgstr ""
-
-msgid "Open preview"
-msgstr ""
-
-msgid "We'll be right back"
-msgstr ""
-
-msgid "This website is temporarily unavailable. Please try again later."
-msgstr ""
-
 msgid "Choose background image"
 msgstr ""
 
-msgid "Use image"
-msgstr ""
-
-msgid "You do not have permission to do this."
-msgstr ""
-
-msgid "Insert obfuscated email link"
+msgid "Decoy address (optional, default: spam-trap@your-domain)"
 msgstr ""
 
 msgid "Email address"
 msgstr ""
 
+msgid "Enable offline mode"
+msgstr ""
+
+msgid "Heading"
+msgstr ""
+
+msgid "Honeypot"
+msgstr ""
+
+msgid "Insert obfuscated email link"
+msgstr ""
+
 msgid "Link text (optional, otherwise the address is shown)"
 msgstr ""
 
+msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
+msgstr ""
+
+msgid "Offline Mode"
+msgstr ""
+
+msgid "Offline mode active"
+msgstr ""
+
+msgid "Open preview"
+msgstr ""
+
 msgid "Please enter a valid email address."
+msgstr ""
+
+msgid "Remove image"
+msgstr ""
+
+msgid "Select image"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link."
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "This website is temporarily unavailable. Please try again later."
+msgstr ""
+
+msgid "Turn off offline mode"
+msgstr ""
+
+msgid "Use image"
+msgstr ""
+
+msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."
+msgstr ""
+
+msgid "We'll be right back"
+msgstr ""
+
+msgid "You do not have permission to do this."
 msgstr ""

@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,12 @@ Modo sin conexión sencillo: los visitantes ven una página de sitio fuera de l�
 3. Configúralo en Ajustes → Modo sin conexión.
 
 == Changelog ==
+
+= 1.2.1 =
+* Página de ajustes: las etiquetas ahora están alineadas con sus campos.
+
+= 1.2.0 =
+* Nuevo: honeypot. La página sin conexión contiene un enlace de correo señuelo oculto que solo leen los bots de spam (activado por defecto; dirección señuelo personalizable, por defecto spam-trap@su-dominio).
 
 = 1.1.5 =
 * El botón de correo del editor ahora muestra un icono de sobre en lugar de una «@».

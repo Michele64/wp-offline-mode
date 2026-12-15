@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,12 @@ Semplice modalità offline: i visitatori vedono una pagina offline (HTTP 503), g
 3. Configuralo in Impostazioni → Modalità offline.
 
 == Changelog ==
+
+= 1.2.1 =
+* Pagina delle impostazioni: le etichette sono ora allineate ai rispettivi campi.
+
+= 1.2.0 =
+* Novità: honeypot. La pagina offline contiene un link e-mail esca nascosto che leggono solo i bot di spam (attivo per impostazione predefinita; indirizzo esca personalizzabile, predefinito spam-trap@tuo-dominio).
 
 = 1.1.5 =
 * Il pulsante e-mail dell'editor mostra ora un'icona a forma di busta invece di una «@».

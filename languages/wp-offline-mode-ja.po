@@ -8,11 +8,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Add hidden decoy email links that only spam bots can see"
+msgstr "スパムボットだけに見える非表示のおとりメールリンクを追加する"
+
 msgid "Background image"
 msgstr "背景画像"
 
 msgid "Choose background image"
 msgstr "背景画像を選択"
+
+msgid "Decoy address (optional, default: spam-trap@your-domain)"
+msgstr "おとりアドレス(任意、デフォルト: spam-trap@あなたのドメイン)"
 
 msgid "Email address"
 msgstr "メールアドレス"
@@ -22,6 +28,9 @@ msgstr "オフラインモードを有効にする"
 
 msgid "Heading"
 msgstr "見出し"
+
+msgid "Honeypot"
+msgstr "ハニーポット"
 
 msgid "Insert obfuscated email link"
 msgstr "難読化したメールリンクを挿入"

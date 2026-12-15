@@ -8,11 +8,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Add hidden decoy email links that only spam bots can see"
+msgstr "Verborgen lok-e-mailkoppelingen toevoegen die alleen spambots zien"
+
 msgid "Background image"
 msgstr "Achtergrondafbeelding"
 
 msgid "Choose background image"
 msgstr "Achtergrondafbeelding kiezen"
+
+msgid "Decoy address (optional, default: spam-trap@your-domain)"
+msgstr "Lokadres (optioneel, standaard: spam-trap@uw-domein)"
 
 msgid "Email address"
 msgstr "E-mailadres"
@@ -22,6 +28,9 @@ msgstr "Offlinemodus inschakelen"
 
 msgid "Heading"
 msgstr "Kop"
+
+msgid "Honeypot"
+msgstr "Honeypot"
 
 msgid "Insert obfuscated email link"
 msgstr "Versluierde e-maillink invoegen"

@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,12 @@ Prosty tryb offline: odwiedzający widzą stronę offline (HTTP 503), a administ
 3. Skonfiguruj ją w Ustawienia → Tryb offline.
 
 == Changelog ==
+
+= 1.2.1 =
+* Strona ustawień: etykiety są teraz wyrównane do swoich pól.
+
+= 1.2.0 =
+* Nowość: honeypot. Strona offline zawiera ukryty wabikowy link e-mail, który czytają tylko boty spamujące (domyślnie włączony; opcjonalny własny adres-wabik, domyślnie spam-trap@twoja-domena).
 
 = 1.1.5 =
 * Przycisk e-mail w edytorze pokazuje teraz ikonę koperty zamiast znaku „@”.

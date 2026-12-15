@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,12 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 在 设置 → 离线模式 中进行配置。
 
 == Changelog ==
+
+= 1.2.1 =
+* 设置页面:标签现在与各自的字段对齐。
+
+= 1.2.0 =
+* 新增:蜜罐。离线页面包含一个仅垃圾邮件机器人会读取的隐藏诱饵邮件链接(默认启用;可自定义诱饵地址,默认 spam-trap@您的域名)。
 
 = 1.1.5 =
 * 编辑器的电子邮件按钮现在显示信封图标,而不是“@”。

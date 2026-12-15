@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,12 @@ Eenvoudige offlinemodus: bezoekers zien een offlinepagina (HTTP 503), beheerders
 3. Stel hem in onder Instellingen → Offlinemodus.
 
 == Changelog ==
+
+= 1.2.1 =
+* Instellingenpagina: de labels zijn nu uitgelijnd met hun velden.
+
+= 1.2.0 =
+* Nieuw: honeypot. De offlinepagina bevat een verborgen lok-e-mailkoppeling die alleen spambots lezen (standaard ingeschakeld; optioneel eigen lokadres, standaard spam-trap@uw-domein).
 
 = 1.1.5 =
 * De e-mailknop van de editor toont nu een enveloppictogram in plaats van een “@”.

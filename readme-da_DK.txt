@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,12 @@ Simpel offlinetilstand: besøgende ser en offlineside (HTTP 503), administratore
 3. Konfigurer under Indstillinger → Offlinetilstand.
 
 == Changelog ==
+
+= 1.2.1 =
+* Indstillingsside: Etiketterne er nu justeret efter deres felter.
+
+= 1.2.0 =
+* Nyt: honeypot. Offlinesiden indeholder et skjult lokke-e-mail-link, som kun spambots læser (aktiveret som standard; valgfri egen lokkeadresse, standard spam-trap@dit-domæne).
 
 = 1.1.5 =
 * E-mail-knappen i editoren viser nu et brevikon i stedet for et „@“.
