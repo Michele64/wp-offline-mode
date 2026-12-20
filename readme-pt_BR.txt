@@ -1,5 +1,5 @@
 === Modo offline ===
-Contributors: michele64
+Contributors: Michele64
 Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2

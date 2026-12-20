@@ -2,6 +2,7 @@
 /**
  * Plugin Name:       Offline Mode
  * Plugin URI:        https://github.com/Michele64/wp-offline-mode
+ * Update URI:        https://github.com/Michele64/wp-offline-mode
  * Description:       Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link.
  * Version:           1.2.1
  * Requires at least: 5.8

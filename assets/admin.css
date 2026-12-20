@@ -1,7 +1,0 @@
-/* WP Offline Mode: icon for the TinyMCE email button. */
-.mce-i-offline_mode_email:before {
-	font-family: dashicons !important;
-	content: "\f466";
-	font-size: 18px;
-	line-height: 1;
-}
