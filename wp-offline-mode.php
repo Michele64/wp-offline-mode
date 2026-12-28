@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/Michele64/wp-offline-mode
  * Update URI:        https://github.com/Michele64/wp-offline-mode
  * Description:       Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link.
- * Version:           1.2.3
+ * Version:           1.2.4
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OFFLINE_MODE_VERSION', '1.2.3' );
+define( 'OFFLINE_MODE_VERSION', '1.2.4' );
 define( 'OFFLINE_MODE_FILE', __FILE__ );
 define( 'OFFLINE_MODE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OFFLINE_MODE_URL', plugin_dir_url( __FILE__ ) );
@@ -192,6 +192,8 @@ final class Offline_Mode {
 			'headline' => __( 'We\'ll be right back', 'wp-offline-mode' ),
 			'text'     => __( 'This website is temporarily unavailable. Please try again later.', 'wp-offline-mode' ),
 			'image_id' => 0,
+			'box_width'  => 0,
+			'box_height' => 0,
 			'honeypot' => 1,
 			'honeypot_email' => '',
 		);
@@ -264,6 +266,15 @@ final class Offline_Mode {
 		$image    = $settings['image_id'] ? wp_get_attachment_image_url( (int) $settings['image_id'], 'full' ) : '';
 		$headline = trim( (string) $settings['headline'] );
 		$title    = $headline !== '' ? $headline . ' – ' . get_bloginfo( 'name' ) : get_bloginfo( 'name' );
+
+		// Optional size of the text box (0 = automatic).
+		$box_style = '';
+		if ( ! empty( $settings['box_width'] ) ) {
+			$box_style .= 'max-width:' . (int) $settings['box_width'] . 'px;';
+		}
+		if ( ! empty( $settings['box_height'] ) ) {
+			$box_style .= 'min-height:' . (int) $settings['box_height'] . 'px;';
+		}
 		?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -276,7 +287,7 @@ final class Offline_Mode {
 	*{box-sizing:border-box}
 	html,body{height:100%;margin:0}
 	body{display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;color:#1d2327;background:#2c3338 center/cover no-repeat fixed}
-	.om-card{max-width:620px;width:100%;padding:40px 36px;background:rgba(255,255,255,.92);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center}
+	.om-card{max-width:620px;width:100%;padding:40px 36px;background:rgba(255,255,255,.92);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center;display:flex;flex-direction:column;justify-content:center}
 	.om-card h1{margin:0 0 16px;font-size:2rem;line-height:1.2}
 	.om-card p{margin:0 0 1em}
 	.om-card p:last-child{margin-bottom:0}
@@ -288,7 +299,7 @@ final class Offline_Mode {
 <?php endif; ?>
 </head>
 <body>
-	<main class="om-card">
+	<main class="om-card"<?php echo $box_style ? ' style="' . esc_attr( $box_style ) . '"' : ''; ?>>
 		<?php if ( $headline !== '' ) : ?>
 			<h1><?php echo esc_html( $headline ); ?></h1>
 		<?php endif; ?>
@@ -438,6 +449,8 @@ final class Offline_Mode {
 			'headline' => sanitize_text_field( $input['headline'] ?? '' ),
 			'text'     => wp_kses_post( $input['text'] ?? '' ),
 			'image_id' => absint( $input['image_id'] ?? 0 ),
+			'box_width'  => absint( $input['box_width'] ?? 0 ),
+			'box_height' => absint( $input['box_height'] ?? 0 ),
 			'honeypot' => empty( $input['honeypot'] ) ? 0 : 1,
 			'honeypot_email' => is_email( sanitize_email( $input['honeypot_email'] ?? '' ) ) ? sanitize_email( $input['honeypot_email'] ) : '',
 		);
@@ -483,13 +496,9 @@ final class Offline_Mode {
 					.om-table td label{display:inline-block;line-height:30px}
 					.om-table td input[type=checkbox]{margin-top:0;vertical-align:middle}
 					.om-table td .description{margin-top:4px}
+					.om-table td .om-size{display:inline-block;margin-right:16px}
+					.om-table td .om-size input{margin-left:6px}
 					.om-table td #om-image-preview{margin-top:0}
-					/* Text field: full width (as wide as the page heading) and freely resizable in height. */
-					.om-table label.om-label{display:inline-block;font-weight:600;line-height:1.6;margin-bottom:6px}
-					.om-table tr td[colspan]{padding-right:0}
-					.om-table .wp-editor-wrap,.om-table .wp-editor-container{width:100%}
-					.om-table .mce-tinymce{width:100%!important}
-					.om-table textarea.wp-editor-area{resize:vertical;min-height:160px}
 				</style>
 				<table class="form-table om-table" role="presentation">
 					<tr>
@@ -507,8 +516,8 @@ final class Offline_Mode {
 						<td><input type="text" class="regular-text" id="om-headline" name="<?php echo esc_attr( self::OPTION ); ?>[headline]" value="<?php echo esc_attr( $s['headline'] ); ?>"></td>
 					</tr>
 					<tr>
-						<td colspan="2">
-							<label class="om-label" for="offline_mode_text"><?php esc_html_e( 'Text', 'wp-offline-mode' ); ?></label>
+						<th scope="row"><?php esc_html_e( 'Text', 'wp-offline-mode' ); ?></th>
+						<td>
 							<?php
 							wp_editor(
 								$s['text'],
@@ -518,14 +527,25 @@ final class Offline_Mode {
 									'textarea_rows' => 8,
 									'media_buttons' => false,
 									'teeny'         => true,
-									'tinymce'       => array(
-										'resize'    => true, // Drag handle for the editor height.
-										'statusbar' => true,
-									),
 								)
 							);
 							?>
 							<p class="description"><?php esc_html_e( 'Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]', 'wp-offline-mode' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Text box', 'wp-offline-mode' ); ?></th>
+						<td>
+							<span class="om-size">
+								<label for="om-box-width"><?php esc_html_e( 'Width (px)', 'wp-offline-mode' ); ?></label>
+								<input type="number" min="0" step="1" class="small-text" id="om-box-width" name="<?php echo esc_attr( self::OPTION ); ?>[box_width]" value="<?php echo esc_attr( $s['box_width'] ? (int) $s['box_width'] : '' ); ?>">
+							</span>
+							<span class="om-size">
+								<label for="om-box-height"><?php esc_html_e( 'Height (px)', 'wp-offline-mode' ); ?></label>
+								<input type="number" min="0" step="1" class="small-text" id="om-box-height" name="<?php echo esc_attr( self::OPTION ); ?>[box_height]" value="<?php echo esc_attr( $s['box_height'] ? (int) $s['box_height'] : '' ); ?>">
+							</span>
+							<p class="description"><?php esc_html_e( 'Width of the box in pixels; empty = standard (620 px, as wide as the heading).', 'wp-offline-mode' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Height of the box in pixels; empty = as tall as the text.', 'wp-offline-mode' ); ?></p>
 						</td>
 					</tr>
 					<tr>

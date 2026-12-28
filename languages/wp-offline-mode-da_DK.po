@@ -29,6 +29,12 @@ msgstr "Aktivér offlinetilstand"
 msgid "Heading"
 msgstr "Overskrift"
 
+msgid "Height (px)"
+msgstr "Højde (px)"
+
+msgid "Height of the box in pixels; empty = as tall as the text."
+msgstr "Boksens højde i pixels; tom = så høj som teksten."
+
 msgid "Honeypot"
 msgstr "Honeypot"
 
@@ -68,6 +74,9 @@ msgstr "Sætter hjemmesiden offline: besked i værktøjslinjen, valgfrit baggrun
 msgid "Text"
 msgstr "Tekst"
 
+msgid "Text box"
+msgstr "Tekstboks"
+
 msgid "This website is temporarily unavailable. Please try again later."
 msgstr "Denne hjemmeside er midlertidigt utilgængelig. Prøv igen senere."
 
@@ -82,6 +91,12 @@ msgstr "Besøgende ser offlinesiden (HTTP 503). Administratorer ser stadig hjemm
 
 msgid "We'll be right back"
 msgstr "Vi er straks tilbage"
+
+msgid "Width (px)"
+msgstr "Bredde (px)"
+
+msgid "Width of the box in pixels; empty = standard (620 px, as wide as the heading)."
+msgstr "Boksens bredde i pixels; tom = standard (620 px, lige så bred som overskriften)."
 
 msgid "You do not have permission to do this."
 msgstr "Du har ikke tilladelse til dette."

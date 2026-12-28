@@ -29,6 +29,12 @@ msgstr "Offlinemodus inschakelen"
 msgid "Heading"
 msgstr "Kop"
 
+msgid "Height (px)"
+msgstr "Hoogte (px)"
+
+msgid "Height of the box in pixels; empty = as tall as the text."
+msgstr "Hoogte van het vak in pixels; leeg = zo hoog als de tekst."
+
 msgid "Honeypot"
 msgstr "Honeypot"
 
@@ -68,6 +74,9 @@ msgstr "Zet de website offline: melding in de beheerbalk, selecteerbare achtergr
 msgid "Text"
 msgstr "Tekst"
 
+msgid "Text box"
+msgstr "Tekstvak"
+
 msgid "This website is temporarily unavailable. Please try again later."
 msgstr "Deze website is tijdelijk niet beschikbaar. Probeer het later opnieuw."
 
@@ -82,6 +91,12 @@ msgstr "Bezoekers zien de offlinepagina (HTTP 503). Beheerders zien de website g
 
 msgid "We'll be right back"
 msgstr "We zijn zo terug"
+
+msgid "Width (px)"
+msgstr "Breedte (px)"
+
+msgid "Width of the box in pixels; empty = standard (620 px, as wide as the heading)."
+msgstr "Breedte van het vak in pixels; leeg = standaard (620 px, even breed als de kop)."
 
 msgid "You do not have permission to do this."
 msgstr "Je hebt hiervoor geen toestemming."

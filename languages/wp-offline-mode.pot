@@ -28,6 +28,12 @@ msgstr ""
 msgid "Heading"
 msgstr ""
 
+msgid "Height (px)"
+msgstr ""
+
+msgid "Height of the box in pixels; empty = as tall as the text."
+msgstr ""
+
 msgid "Honeypot"
 msgstr ""
 
@@ -67,6 +73,9 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
+msgid "Text box"
+msgstr ""
+
 msgid "This website is temporarily unavailable. Please try again later."
 msgstr ""
 
@@ -80,6 +89,12 @@ msgid "Visitors see the offline page (HTTP 503). Administrators still see the we
 msgstr ""
 
 msgid "We'll be right back"
+msgstr ""
+
+msgid "Width (px)"
+msgstr ""
+
+msgid "Width of the box in pixels; empty = standard (620 px, as wide as the heading)."
 msgstr ""
 
 msgid "You do not have permission to do this."

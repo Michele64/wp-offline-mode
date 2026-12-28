@@ -29,6 +29,12 @@ msgstr "オフラインモードを有効にする"
 msgid "Heading"
 msgstr "見出し"
 
+msgid "Height (px)"
+msgstr "高さ (px)"
+
+msgid "Height of the box in pixels; empty = as tall as the text."
+msgstr "ボックスの高さ(ピクセル)。空欄 = テキストの高さに合わせます。"
+
 msgid "Honeypot"
 msgstr "ハニーポット"
 
@@ -68,6 +74,9 @@ msgstr "ウェブサイトをオフラインにします。管理バーのお知
 msgid "Text"
 msgstr "テキスト"
 
+msgid "Text box"
+msgstr "テキストボックス"
+
 msgid "This website is temporarily unavailable. Please try again later."
 msgstr "このウェブサイトは一時的にご利用いただけません。しばらくしてからもう一度お試しください。"
 
@@ -82,6 +91,12 @@ msgstr "訪問者にはオフラインページ(HTTP 503)が表示されます�
 
 msgid "We'll be right back"
 msgstr "まもなく再開します"
+
+msgid "Width (px)"
+msgstr "幅 (px)"
+
+msgid "Width of the box in pixels; empty = standard (620 px, as wide as the heading)."
+msgstr "ボックスの幅(ピクセル)。空欄 = 標準(620 px、見出しと同じ幅)。"
 
 msgid "You do not have permission to do this."
 msgstr "この操作を行う権限がありません。"

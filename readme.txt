@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Simple offline mode: visitors see an offline page (HTTP 503), administrators see
 3. Configure it under Settings → Offline Mode.
 
 == Changelog ==
+
+= 1.2.4 =
+* New: the text box on the offline page can be sized (width and height in pixels under "Text box"; empty = automatic: 620 px wide, as tall as the text).
+* Settings page: the text field is back in the normal label column (reverts the 1.2.3 layout change).
 
 = 1.2.3 =
 * Settings page: the text field now spans the full width (as wide as the page heading), and its height can be dragged and is remembered.

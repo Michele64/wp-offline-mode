@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Simpel offlinetilstand: besøgende ser en offlineside (HTTP 503), administratore
 3. Konfigurer under Indstillinger → Offlinetilstand.
 
 == Changelog ==
+
+= 1.2.4 =
+* Nyt: Tekstboksen på offline-siden kan indstilles i bredde og højde (felterne "Bredde" og "Højde" i px; tom = automatisk: 620 px bred, så høj som teksten).
+* Indstillingsside: Tekstfeltet står igen i den normale label-kolonne (ruller layoutændringen fra 1.2.3 tilbage).
 
 = 1.2.3 =
 * Indstillingsside: Tekstfeltet fylder nu hele bredden (lige så bredt som sidens overskrift), og højden kan trækkes og huskes.

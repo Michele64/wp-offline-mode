@@ -29,6 +29,12 @@ msgstr "Offline-Modus aktivieren"
 msgid "Heading"
 msgstr "Überschrift"
 
+msgid "Height (px)"
+msgstr "Höhe (px)"
+
+msgid "Height of the box in pixels; empty = as tall as the text."
+msgstr "Höhe des Kastens in Pixeln; leer = so hoch wie der Text."
+
 msgid "Honeypot"
 msgstr "Honeypot"
 
@@ -68,6 +74,9 @@ msgstr "Schaltet die Website offline: Hinweis in der Admin-Leiste, frei wählbar
 msgid "Text"
 msgstr "Text"
 
+msgid "Text box"
+msgstr "Textbereich"
+
 msgid "This website is temporarily unavailable. Please try again later."
 msgstr "Diese Website ist vorübergehend nicht erreichbar. Bitte versuchen Sie es später noch einmal."
 
@@ -82,6 +91,12 @@ msgstr "Besucher sehen die Offline-Seite (HTTP 503). Administratoren sehen die W
 
 msgid "We'll be right back"
 msgstr "Wir sind gleich wieder da"
+
+msgid "Width (px)"
+msgstr "Breite (px)"
+
+msgid "Width of the box in pixels; empty = standard (620 px, as wide as the heading)."
+msgstr "Breite des Kastens in Pixeln; leer = Standard (620 px, so breit wie die Überschrift)."
 
 msgid "You do not have permission to do this."
 msgstr "Dazu fehlt die Berechtigung."

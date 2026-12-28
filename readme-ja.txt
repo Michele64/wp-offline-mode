@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 設定 → オフラインモード で設定します。
 
 == Changelog ==
+
+= 1.2.4 =
+* 新機能: オフラインページのテキストボックスの幅と高さを設定できます(「幅」「高さ」を px で指定。空欄 = 自動:幅 620 px、高さはテキストに合わせます)。
+* 設定ページ:テキスト欄が通常のラベル列に戻りました(1.2.3 のレイアウト変更を取り消し)。
 
 = 1.2.3 =
 * 設定ページ:テキスト欄が全幅(ページ見出しと同じ幅)になり、高さはドラッグで変更でき、記憶されます。

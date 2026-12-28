@@ -29,6 +29,12 @@ msgstr "Activer le mode hors ligne"
 msgid "Heading"
 msgstr "Titre"
 
+msgid "Height (px)"
+msgstr "Hauteur (px)"
+
+msgid "Height of the box in pixels; empty = as tall as the text."
+msgstr "Hauteur du bloc en pixels ; vide = aussi haute que le texte."
+
 msgid "Honeypot"
 msgstr "Honeypot"
 
@@ -68,6 +74,9 @@ msgstr "Met le site hors ligne : message dans la barre d'administration, image d
 msgid "Text"
 msgstr "Texte"
 
+msgid "Text box"
+msgstr "Bloc de texte"
+
 msgid "This website is temporarily unavailable. Please try again later."
 msgstr "Ce site est temporairement indisponible. Veuillez réessayer plus tard."
 
@@ -82,6 +91,12 @@ msgstr "Les visiteurs voient la page hors ligne (HTTP 503). Les administrateurs 
 
 msgid "We'll be right back"
 msgstr "Nous revenons bientôt"
+
+msgid "Width (px)"
+msgstr "Largeur (px)"
+
+msgid "Width of the box in pixels; empty = standard (620 px, as wide as the heading)."
+msgstr "Largeur du bloc en pixels ; vide = standard (620 px, comme le titre)."
 
 msgid "You do not have permission to do this."
 msgstr "Vous n'avez pas l'autorisation de le faire."

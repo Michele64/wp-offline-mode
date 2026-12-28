@@ -29,6 +29,12 @@ msgstr "Activar el modo sin conexión"
 msgid "Heading"
 msgstr "Título"
 
+msgid "Height (px)"
+msgstr "Alto (px)"
+
+msgid "Height of the box in pixels; empty = as tall as the text."
+msgstr "Alto de la caja en píxeles; vacío = tan alto como el texto."
+
 msgid "Honeypot"
 msgstr "Honeypot"
 
@@ -68,6 +74,9 @@ msgstr "Pone el sitio web fuera de línea: aviso en la barra de administración,
 msgid "Text"
 msgstr "Texto"
 
+msgid "Text box"
+msgstr "Caja de texto"
+
 msgid "This website is temporarily unavailable. Please try again later."
 msgstr "Este sitio web no está disponible temporalmente. Inténtalo de nuevo más tarde."
 
@@ -82,6 +91,12 @@ msgstr "Los visitantes ven la página de sitio fuera de línea (HTTP 503). Los a
 
 msgid "We'll be right back"
 msgstr "Volvemos enseguida"
+
+msgid "Width (px)"
+msgstr "Ancho (px)"
+
+msgid "Width of the box in pixels; empty = standard (620 px, as wide as the heading)."
+msgstr "Ancho de la caja en píxeles; vacío = estándar (620 px, igual que el título)."
 
 msgid "You do not have permission to do this."
 msgstr "No tienes permiso para hacer esto."

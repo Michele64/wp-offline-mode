@@ -1,12 +1,13 @@
 # wp-offline-mode
 
-**Version:** 1.2.3
+**Version:** 1.2.4
 
 Projektdokumentation zum WordPress-Plugin „Offline Mode“ (deutscher Name: „Offline-Modus“).
 
 ## Verhalten
 
-- Option `offline_mode_settings` (Array): `enabled`, `headline`, `text`, `image_id`.
+- Option `offline_mode_settings` (Array): `enabled`, `headline`, `text`, `image_id`, `honeypot`, `honeypot_email`, `box_width`, `box_height`.
+- Textbereich der Offline-Seite: `box_width` und `box_height` (px, `0` = automatisch) landen als Inline-Style `max-width` bzw. `min-height` am `.om-card`. Ohne Werte bleibt es bei 620 px Breite, die Höhe folgt dem Text. Die Karte ist ein Flex-Column (`justify-content:center`), damit der Inhalt bei gesetzter Mindesthöhe vertikal zentriert steht.
 - Bei `template_redirect` (Priorität 0) erhalten Besucher ohne Bypass-Recht die Offline-Seite mit HTTP 503, `Retry-After: 3600` und `X-Robots-Tag: noindex`.
 - `wp-login.php`, `wp-admin`, REST-API, Cron und AJAX sind nicht betroffen.
 - Admin-Leisten-Eintrag `offline-mode` (rot) für Nutzer mit `manage_options`, solange der Modus aktiv ist. Untermenü: Einstellungen, Ausschalten (per Nonce gesicherter Aufruf `admin-post.php?action=offline_mode_disable`).
@@ -60,6 +61,12 @@ Schema `major.minor.patch` (x.0.0 / 0.x.0 / 0.0.x). Die aktuelle Version steht i
 `release.sh` liest die Version nur, prüft, dass alle Stellen übereinstimmen, und macht dann Commit, Tag, Push und GitHub-Release mit ZIP-Asset (`wp-offline-mode-<version>.zip`, Ordner im ZIP: `wp-offline-mode`, zusätzlich in den Projektordner kopiert). Es ändert selbst keine Dateien.
 
 ## Changelog
+
+### 1.2.4
+
+- Neu: Der Textbereich der Offline-Seite ist in Breite und Höhe einstellbar (Felder „Breite“/„Höhe“ in px unter „Textbereich“, leer = automatisch). Ausgabe als Inline-`max-width`/`min-height` am `.om-card`, das jetzt per Flex-Column vertikal zentriert.
+- Einstellungsseite: Layout-Änderung aus 1.2.3 zurückgenommen — die Textzeile steht wieder in der normalen Label-Spalte, TinyMCE-`resize` und der `localStorage`-Merker in `assets/admin.js` sind entfernt.
+- 5 neue Strings (`Text box`, `Width (px)`, `Height (px)` und die beiden Beschreibungen) in `.pot` und allen 10 `.po`; `.mo` mit `msgfmt -c` neu gebaut.
 
 ### 1.2.3
 

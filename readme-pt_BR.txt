@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Modo offline simples: os visitantes veem uma página offline (HTTP 503) e os adm
 3. Configure-o em Configurações → Modo offline.
 
 == Changelog ==
+
+= 1.2.4 =
+* Novo: a caixa de texto da página offline pode ser ajustada em largura e altura (campos "Largura" e "Altura" em px; vazio = automático: 620 px de largura, tão alta quanto o texto).
+* Página de configurações: o campo de texto volta à coluna normal de rótulos (desfaz a alteração de 1.2.3).
 
 = 1.2.3 =
 * Página de configurações: o campo de texto agora ocupa toda a largura (igual ao título da página) e a altura pode ser arrastada e é lembrada.

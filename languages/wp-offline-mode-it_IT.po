@@ -29,6 +29,12 @@ msgstr "Attiva modalità offline"
 msgid "Heading"
 msgstr "Titolo"
 
+msgid "Height (px)"
+msgstr "Altezza (px)"
+
+msgid "Height of the box in pixels; empty = as tall as the text."
+msgstr "Altezza del riquadro in pixel; vuoto = alta quanto il testo."
+
 msgid "Honeypot"
 msgstr "Honeypot"
 
@@ -68,6 +74,9 @@ msgstr "Mette il sito offline: avviso nella barra di amministrazione, immagine d
 msgid "Text"
 msgstr "Testo"
 
+msgid "Text box"
+msgstr "Riquadro di testo"
+
 msgid "This website is temporarily unavailable. Please try again later."
 msgstr "Questo sito è temporaneamente non raggiungibile. Riprova più tardi."
 
@@ -82,6 +91,12 @@ msgstr "I visitatori vedono la pagina offline (HTTP 503). Gli amministratori con
 
 msgid "We'll be right back"
 msgstr "Torniamo subito"
+
+msgid "Width (px)"
+msgstr "Larghezza (px)"
+
+msgid "Width of the box in pixels; empty = standard (620 px, as wide as the heading)."
+msgstr "Larghezza del riquadro in pixel; vuoto = standard (620 px, come il titolo)."
 
 msgid "You do not have permission to do this."
 msgstr "Non hai il permesso per farlo."

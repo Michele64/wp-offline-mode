@@ -29,6 +29,12 @@ msgstr "启用离线模式"
 msgid "Heading"
 msgstr "标题"
 
+msgid "Height (px)"
+msgstr "高度 (px)"
+
+msgid "Height of the box in pixels; empty = as tall as the text."
+msgstr "文本框高度(像素);留空 = 与文本等高。"
+
 msgid "Honeypot"
 msgstr "蜜罐"
 
@@ -68,6 +74,9 @@ msgstr "让网站离线:管理栏提示、可选择的背景图片,以及带混�
 msgid "Text"
 msgstr "文本"
 
+msgid "Text box"
+msgstr "文本框"
+
 msgid "This website is temporarily unavailable. Please try again later."
 msgstr "本网站暂时无法访问。请稍后再试。"
 
@@ -82,6 +91,12 @@ msgstr "访问者会看到离线页面(HTTP 503)。管理员仍可像往常一�
 
 msgid "We'll be right back"
 msgstr "我们马上回来"
+
+msgid "Width (px)"
+msgstr "宽度 (px)"
+
+msgid "Width of the box in pixels; empty = standard (620 px, as wide as the heading)."
+msgstr "文本框宽度(像素);留空 = 默认(620 px,与标题同宽)。"
 
 msgid "You do not have permission to do this."
 msgstr "您没有执行此操作的权限。"

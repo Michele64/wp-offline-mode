@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 在 设置 → 离线模式 中进行配置。
 
 == Changelog ==
+
+= 1.2.4 =
+* 新增:离线页面的文本框可设置宽度和高度(“宽度”“高度”,单位为 px;留空 = 自动:宽 620 px,高度与文本相同)。
+* 设置页面:文本栏恢复为常规标签列(撤销 1.2.3 的布局调整)。
 
 = 1.2.3 =
 * 设置页面:文本栏现在为全宽(与页面标题同宽),高度可拖动调整并会记住。
