@@ -1,13 +1,13 @@
 # wp-offline-mode
 
-**Version:** 1.2.4
+**Version:** 1.2.5
 
 Projektdokumentation zum WordPress-Plugin „Offline Mode“ (deutscher Name: „Offline-Modus“).
 
 ## Verhalten
 
 - Option `offline_mode_settings` (Array): `enabled`, `headline`, `text`, `image_id`, `honeypot`, `honeypot_email`, `box_width`, `box_height`.
-- Textbereich der Offline-Seite: `box_width` und `box_height` (px, `0` = automatisch) landen als Inline-Style `max-width` bzw. `min-height` am `.om-card`. Ohne Werte bleibt es bei 620 px Breite, die Höhe folgt dem Text. Die Karte ist ein Flex-Column (`justify-content:center`), damit der Inhalt bei gesetzter Mindesthöhe vertikal zentriert steht.
+- Textbereich der Offline-Seite: `box_width` und `box_height` (px, `0` = automatisch) landen als Inline-Style `max-width` bzw. `min-height` am `.om-card`. Ohne Werte gilt `width:fit-content` mit `min-width:min(620px,100%)`: mindestens 620 px breit, breiter nur, wenn die Überschrift für eine Zeile mehr Platz braucht. Der Freitext liegt in `.om-text` (max. 60ch), damit er den Kasten nicht verbreitert. Die Karte ist ein Flex-Column (`justify-content:center`), damit der Inhalt bei gesetzter Mindesthöhe vertikal zentriert steht; `body` nutzt `min-height:100%`, damit ein hoher Kasten scrollbar bleibt statt abgeschnitten zu werden.
 - Bei `template_redirect` (Priorität 0) erhalten Besucher ohne Bypass-Recht die Offline-Seite mit HTTP 503, `Retry-After: 3600` und `X-Robots-Tag: noindex`.
 - `wp-login.php`, `wp-admin`, REST-API, Cron und AJAX sind nicht betroffen.
 - Admin-Leisten-Eintrag `offline-mode` (rot) für Nutzer mit `manage_options`, solange der Modus aktiv ist. Untermenü: Einstellungen, Ausschalten (per Nonce gesicherter Aufruf `admin-post.php?action=offline_mode_disable`).
@@ -61,6 +61,13 @@ Schema `major.minor.patch` (x.0.0 / 0.x.0 / 0.0.x). Die aktuelle Version steht i
 `release.sh` liest die Version nur, prüft, dass alle Stellen übereinstimmen, und macht dann Commit, Tag, Push und GitHub-Release mit ZIP-Asset (`wp-offline-mode-<version>.zip`, Ordner im ZIP: `wp-offline-mode`, zusätzlich in den Projektordner kopiert). Es ändert selbst keine Dateien.
 
 ## Changelog
+
+### 1.2.5
+
+- `.om-card` nutzt jetzt `width:fit-content` mit `min-width:min(620px,100%)`: mindestens 620 px, breiter nur, wenn die Überschrift für eine Zeile mehr Platz braucht. Vorher stand dort ein festes `max-width:620px`, wodurch die Überschrift umbrach.
+- Der Freitext steckt in `.om-text` (max. 60ch), damit er den Kasten nicht verbreitert.
+- `html,body{margin:0}` + `html{height:100%}` + `body{min-height:100%}`: ein hoher Kasten wird nicht mehr abgeschnitten, die Seite scrollt.
+- Keine neuen Strings, `.po`/`.pot`/`.mo` unverändert.
 
 ### 1.2.4
 

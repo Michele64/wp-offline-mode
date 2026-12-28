@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/Michele64/wp-offline-mode
  * Update URI:        https://github.com/Michele64/wp-offline-mode
  * Description:       Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link.
- * Version:           1.2.4
+ * Version:           1.2.5
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OFFLINE_MODE_VERSION', '1.2.4' );
+define( 'OFFLINE_MODE_VERSION', '1.2.5' );
 define( 'OFFLINE_MODE_FILE', __FILE__ );
 define( 'OFFLINE_MODE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OFFLINE_MODE_URL', plugin_dir_url( __FILE__ ) );
@@ -285,13 +285,17 @@ final class Offline_Mode {
 <title><?php echo esc_html( $title ); ?></title>
 <style>
 	*{box-sizing:border-box}
-	html,body{height:100%;margin:0}
-	body{display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;color:#1d2327;background:#2c3338 center/cover no-repeat fixed}
-	.om-card{max-width:620px;width:100%;padding:40px 36px;background:rgba(255,255,255,.92);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center;display:flex;flex-direction:column;justify-content:center}
+	html,body{margin:0}
+	html{height:100%}
+	body{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;color:#1d2327;background:#2c3338 center/cover no-repeat fixed}
+	/* At least 620 px, wider only when the heading needs more room for one line. */
+	.om-card{width:fit-content;min-width:min(620px,100%);max-width:100%;padding:40px 36px;background:rgba(255,255,255,.92);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center;display:flex;flex-direction:column;justify-content:center}
 	.om-card h1{margin:0 0 16px;font-size:2rem;line-height:1.2}
 	.om-card p{margin:0 0 1em}
 	.om-card p:last-child{margin-bottom:0}
 	.om-card a{color:#2271b1}
+	/* Reading measure: the text never makes the box wider than the heading. */
+	.om-text{max-width:60ch;margin:0 auto}
 	.om-hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 </style>
 <?php if ( $image ) : ?>
@@ -303,7 +307,9 @@ final class Offline_Mode {
 		<?php if ( $headline !== '' ) : ?>
 			<h1><?php echo esc_html( $headline ); ?></h1>
 		<?php endif; ?>
-		<?php echo self::render_text( $settings['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in render_text(). ?>
+		<div class="om-text">
+			<?php echo self::render_text( $settings['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in render_text(). ?>
+		</div>
 		<?php $trap = self::honeypot_address(); ?>
 		<?php if ( '' !== $trap ) : ?>
 			<?php /* Honeypot: hidden decoy link, only email harvesters read it. */ ?>

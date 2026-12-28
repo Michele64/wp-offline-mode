@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Modo offline simples: os visitantes veem uma página offline (HTTP 503) e os adm
 3. Configure-o em Configurações → Modo offline.
 
 == Changelog ==
+
+= 1.2.5 =
+* A caixa de texto agora cresce com o título: no mínimo 620 px de largura, mais larga apenas se o título precisar de mais espaço em uma linha. O texto livre mantém um comprimento legível (60ch).
+* Uma caixa alta não é mais cortada: a página rola quando a caixa é mais alta que a janela.
 
 = 1.2.4 =
 * Novo: a caixa de texto da página offline pode ser ajustada em largura e altura (campos "Largura" e "Altura" em px; vazio = automático: 620 px de largura, tão alta quanto o texto).

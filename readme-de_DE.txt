@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Einfacher Offline-Modus: Besucher sehen eine Offline-Seite (HTTP 503), Administr
 3. Unter Einstellungen → Offline-Modus konfigurieren.
 
 == Changelog ==
+
+= 1.2.5 =
+* Der Textbereich wächst jetzt mit der Überschrift: mindestens 620 px breit, breiter nur, wenn sie für eine Zeile mehr Platz braucht. Der Freitext bleibt auf eine lesbare Zeilenlänge (60ch) begrenzt.
+* Ein hoher Kasten wird nicht mehr abgeschnitten: Die Seite scrollt, wenn der Kasten höher ist als das Fenster.
 
 = 1.2.4 =
 * Neu: Der Textbereich der Offline-Seite lässt sich in Breite und Höhe einstellen (Felder „Breite“ und „Höhe“ in px; leer = automatisch: 620 px breit, so hoch wie der Text).

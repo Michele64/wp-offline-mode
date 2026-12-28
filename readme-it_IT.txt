@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Semplice modalità offline: i visitatori vedono una pagina offline (HTTP 503), g
 3. Configuralo in Impostazioni → Modalità offline.
 
 == Changelog ==
+
+= 1.2.5 =
+* Il riquadro di testo ora cresce con il titolo: almeno 620 px di larghezza, più largo solo se il titolo ha bisogno di più spazio su una riga. Il testo libero mantiene una lunghezza leggibile (60ch).
+* Un riquadro alto non viene più tagliato: la pagina scorre se il riquadro è più alto della finestra.
 
 = 1.2.4 =
 * Nuovo: il riquadro di testo della pagina offline si può impostare in larghezza e altezza (campi «Larghezza» e «Altezza» in px; vuoto = automatico: 620 px di larghezza, alto quanto il testo).

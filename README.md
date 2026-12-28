@@ -1,6 +1,6 @@
 # Offline Mode (wp-offline-mode)
 
-**Version:** 1.2.4
+**Version:** 1.2.5
 
 A simple "offline" / maintenance mode plugin for WordPress.
 
@@ -8,7 +8,7 @@ A simple "offline" / maintenance mode plugin for WordPress.
 - Selectable background image (media library)
 - Free text with an obfuscated email link, inserted via a button in the editor toolbar
 - Honeypot: hidden decoy email link (default `spam-trap@your-domain`, configurable) that only spam bots read
-- Text box on the offline page: width and height in pixels (default 620 px wide, as tall as the text)
+- Text box on the offline page: width and height in pixels (default: at least 620 px wide, wider when the heading needs more room for one line, as tall as the text)
 - Visitors get an HTTP 503 page with `noindex`; administrators keep seeing the normal site
 - Automatic updates via GitHub releases (Plugin Update Checker)
 - Translations: English (source), German, Danish, Italian, French, Spanish, Portuguese (Brazil), Dutch, Polish, Japanese, Chinese (Simplified)

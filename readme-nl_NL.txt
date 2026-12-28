@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Eenvoudige offlinemodus: bezoekers zien een offlinepagina (HTTP 503), beheerders
 3. Stel hem in onder Instellingen → Offlinemodus.
 
 == Changelog ==
+
+= 1.2.5 =
+* Het tekstvak groeit nu mee met de kop: minstens 620 px breed, breder alleen als de kop meer ruimte nodig heeft voor één regel. De vrije tekst houdt een leesbare regelbreedte (60ch).
+* Een hoog vak wordt niet meer afgesneden: de pagina scrolt als het vak hoger is dan het venster.
 
 = 1.2.4 =
 * Nieuw: het tekstvak op de offline-pagina is in breedte en hoogte in te stellen (velden "Breedte" en "Hoogte" in px; leeg = automatisch: 620 px breed, zo hoog als de tekst).

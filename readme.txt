@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Simple offline mode: visitors see an offline page (HTTP 503), administrators see
 3. Configure it under Settings → Offline Mode.
 
 == Changelog ==
+
+= 1.2.5 =
+* The text box now grows with the heading: at least 620 px wide, wider only when the heading needs more room for one line. The free text keeps a readable measure (60ch).
+* A tall box no longer gets cut off: the page scrolls when the box is higher than the window.
 
 = 1.2.4 =
 * New: the text box on the offline page can be sized (width and height in pixels under "Text box"; empty = automatic: 620 px wide, as tall as the text).

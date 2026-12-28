@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Modo sin conexión sencillo: los visitantes ven una página de sitio fuera de l�
 3. Configúralo en Ajustes → Modo sin conexión.
 
 == Changelog ==
+
+= 1.2.5 =
+* La caja de texto ahora crece con el título: al menos 620 px de ancho, más ancha solo si el título necesita más espacio para una línea. El texto libre mantiene una longitud legible (60ch).
+* Una caja alta ya no se corta: la página se desplaza cuando la caja es más alta que la ventana.
 
 = 1.2.4 =
 * Nuevo: la caja de texto de la página offline se puede ajustar en ancho y alto (campos «Ancho» y «Alto» en px; vacío = automático: 620 px de ancho, tan alta como el texto).

@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 在 设置 → 离线模式 中进行配置。
 
 == Changelog ==
+
+= 1.2.5 =
+* 文本框现在会随标题伸展:最小宽度 620 px,仅在标题需要更多空间容纳一行时才加宽。正文保持易读的行长(60ch)。
+* 较高的文本框不再被截断:当文本框高于窗口时页面可以滚动。
 
 = 1.2.4 =
 * 新增:离线页面的文本框可设置宽度和高度(“宽度”“高度”,单位为 px;留空 = 自动:宽 620 px,高度与文本相同)。

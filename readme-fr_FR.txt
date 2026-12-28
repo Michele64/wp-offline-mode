@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Mode hors ligne simple : les visiteurs voient une page hors ligne (HTTP 503), le
 3. Configurez-le sous Réglages → Mode hors ligne.
 
 == Changelog ==
+
+= 1.2.5 =
+* Le bloc de texte s’élargit désormais avec le titre : au moins 620 px de large, plus large seulement si le titre a besoin de plus de place sur une ligne. Le texte libre garde une longueur lisible (60ch).
+* Un bloc haut n’est plus coupé : la page défile lorsque le bloc est plus haut que la fenêtre.
 
 = 1.2.4 =
 * Nouveau : le bloc de texte de la page hors ligne peut être dimensionné en largeur et en hauteur (champs « Largeur » et « Hauteur » en px ; vide = automatique : 620 px de large, aussi haut que le texte).

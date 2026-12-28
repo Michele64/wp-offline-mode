@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Prosty tryb offline: odwiedzający widzą stronę offline (HTTP 503), a administ
 3. Skonfiguruj ją w Ustawienia → Tryb offline.
 
 == Changelog ==
+
+= 1.2.5 =
+* Pole tekstowe rośnie teraz razem z nagłówkiem: co najmniej 620 px szerokości, szerzej tylko wtedy, gdy nagłówek potrzebuje więcej miejsca w jednej linii. Tekst zachowuje czytelną długość wiersza (60ch).
+* Wysokie pole nie jest już ucinane: strona przewija się, gdy pole jest wyższe niż okno.
 
 = 1.2.4 =
 * Nowość: pole tekstowe na stronie offline można ustawić w szerokości i wysokości (pola „Szerokość” i „Wysokość” w px; puste = automatycznie: 620 px szerokości, wysokość tekstu).
