@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Prosty tryb offline: odwiedzający widzą stronę offline (HTTP 503), a administ
 3. Skonfiguruj ją w Ustawienia → Tryb offline.
 
 == Changelog ==
+
+= 1.2.3 =
+* Strona ustawień: pole tekstowe zajmuje teraz całą szerokość (tak jak nagłówek strony), a wysokość można przeciągać i jest zapamiętywana.
 
 = 1.2.2 =
 * Nagłówek wtyczki: dodano `Update URI` (tak samo jak URI wtyczki), dzięki czemu aktualizacje pochodzą z repozytorium GitHub.

@@ -1,6 +1,6 @@
 # wp-offline-mode
 
-**Version:** 1.2.2
+**Version:** 1.2.3
 
 Projektdokumentation zum WordPress-Plugin „Offline Mode“ (deutscher Name: „Offline-Modus“).
 
@@ -60,6 +60,10 @@ Schema `major.minor.patch` (x.0.0 / 0.x.0 / 0.0.x). Die aktuelle Version steht i
 `release.sh` liest die Version nur, prüft, dass alle Stellen übereinstimmen, und macht dann Commit, Tag, Push und GitHub-Release mit ZIP-Asset (`wp-offline-mode-<version>.zip`, Ordner im ZIP: `wp-offline-mode`, zusätzlich in den Projektordner kopiert). Es ändert selbst keine Dateien.
 
 ## Changelog
+
+### 1.2.3
+
+- Einstellungsseite: Das Textfeld steht jetzt über die volle Formularbreite (`colspan="2"`, Label darüber) und ist damit so breit wie die Seitenüberschrift; die Höhe lässt sich per Ziehgriff ändern (TinyMCE `resize`, im Text-Tab CSS `resize:vertical`) und wird pro Browser in `localStorage` (`offlineModeTextHeight`) gemerkt. Keine neuen übersetzbaren Strings, daher unveränderte `.po`/`.pot`.
 
 ### 1.2.2
 

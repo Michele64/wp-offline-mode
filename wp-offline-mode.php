@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/Michele64/wp-offline-mode
  * Update URI:        https://github.com/Michele64/wp-offline-mode
  * Description:       Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link.
- * Version:           1.2.2
+ * Version:           1.2.3
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OFFLINE_MODE_VERSION', '1.2.2' );
+define( 'OFFLINE_MODE_VERSION', '1.2.3' );
 define( 'OFFLINE_MODE_FILE', __FILE__ );
 define( 'OFFLINE_MODE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OFFLINE_MODE_URL', plugin_dir_url( __FILE__ ) );
@@ -484,6 +484,12 @@ final class Offline_Mode {
 					.om-table td input[type=checkbox]{margin-top:0;vertical-align:middle}
 					.om-table td .description{margin-top:4px}
 					.om-table td #om-image-preview{margin-top:0}
+					/* Text field: full width (as wide as the page heading) and freely resizable in height. */
+					.om-table label.om-label{display:inline-block;font-weight:600;line-height:1.6;margin-bottom:6px}
+					.om-table tr td[colspan]{padding-right:0}
+					.om-table .wp-editor-wrap,.om-table .wp-editor-container{width:100%}
+					.om-table .mce-tinymce{width:100%!important}
+					.om-table textarea.wp-editor-area{resize:vertical;min-height:160px}
 				</style>
 				<table class="form-table om-table" role="presentation">
 					<tr>
@@ -501,8 +507,8 @@ final class Offline_Mode {
 						<td><input type="text" class="regular-text" id="om-headline" name="<?php echo esc_attr( self::OPTION ); ?>[headline]" value="<?php echo esc_attr( $s['headline'] ); ?>"></td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Text', 'wp-offline-mode' ); ?></th>
-						<td>
+						<td colspan="2">
+							<label class="om-label" for="offline_mode_text"><?php esc_html_e( 'Text', 'wp-offline-mode' ); ?></label>
 							<?php
 							wp_editor(
 								$s['text'],
@@ -512,6 +518,10 @@ final class Offline_Mode {
 									'textarea_rows' => 8,
 									'media_buttons' => false,
 									'teeny'         => true,
+									'tinymce'       => array(
+										'resize'    => true, // Drag handle for the editor height.
+										'statusbar' => true,
+									),
 								)
 							);
 							?>

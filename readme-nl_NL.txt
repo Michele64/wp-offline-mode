@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Eenvoudige offlinemodus: bezoekers zien een offlinepagina (HTTP 503), beheerders
 3. Stel hem in onder Instellingen → Offlinemodus.
 
 == Changelog ==
+
+= 1.2.3 =
+* Instellingenpagina: het tekstveld beslaat nu de volle breedte (even breed als de paginakop) en de hoogte is sleepbaar en wordt onthouden.
 
 = 1.2.2 =
 * Plugin-header: `Update URI` toegevoegd (gelijk aan de plugin-URI), zodat updates uit de GitHub-repository komen.

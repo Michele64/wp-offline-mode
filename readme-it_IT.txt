@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Semplice modalità offline: i visitatori vedono una pagina offline (HTTP 503), g
 3. Configuralo in Impostazioni → Modalità offline.
 
 == Changelog ==
+
+= 1.2.3 =
+* Pagina delle impostazioni: il campo di testo ora occupa tutta la larghezza (come il titolo della pagina) e l’altezza si può trascinare e viene memorizzata.
 
 = 1.2.2 =
 * Intestazione del plugin: aggiunto `Update URI` (come l’URI del plugin), così gli aggiornamenti arrivano dal repository GitHub.

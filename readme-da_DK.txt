@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Simpel offlinetilstand: besøgende ser en offlineside (HTTP 503), administratore
 3. Konfigurer under Indstillinger → Offlinetilstand.
 
 == Changelog ==
+
+= 1.2.3 =
+* Indstillingsside: Tekstfeltet fylder nu hele bredden (lige så bredt som sidens overskrift), og højden kan trækkes og huskes.
 
 = 1.2.2 =
 * Plugin-header: `Update URI` tilføjet (samme som plugin-URI), så opdateringer kommer fra GitHub-repositoriet.

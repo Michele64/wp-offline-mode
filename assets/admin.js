@@ -39,5 +39,54 @@ jQuery( function ( $ ) {
 		$preview.hide().find( 'img' ).attr( 'src', '' );
 		$remove.hide();
 	} );
+
+	/*
+	 * Height of the text field: remember the height the user dragged it to (per
+	 * browser), so the settings page looks the same on the next visit.
+	 */
+	var HEIGHT_KEY = 'offlineModeTextHeight';
+	var $area      = $( '#offline_mode_text' );
+
+	function readHeight() {
+		try {
+			var px = parseInt( window.localStorage.getItem( HEIGHT_KEY ), 10 );
+			return ( px > 120 ) ? px : 0;
+		} catch ( e ) {
+			return 0;
+		}
+	}
+
+	function saveHeight( px ) {
+		if ( px > 120 ) {
+			try {
+				window.localStorage.setItem( HEIGHT_KEY, String( Math.round( px ) ) );
+			} catch ( e ) {}
+		}
+	}
+
+	var savedHeight = readHeight();
+
+	if ( $area.length ) {
+		if ( savedHeight ) {
+			$area.css( 'height', savedHeight + 'px' );
+		}
+		$area.on( 'mouseup', function () {
+			saveHeight( $area.height() );
+		} );
+	}
+
+	$( document ).on( 'tinymce-editor-init', function ( event, editor ) {
+		if ( 'offline_mode_text' !== editor.id ) {
+			return;
+		}
+		if ( savedHeight && editor.theme && editor.theme.resizeTo ) {
+			editor.theme.resizeTo( editor.getContainer().offsetWidth, savedHeight );
+		}
+		editor.on( 'ResizeEditor', function () {
+			if ( editor.getContentAreaContainer ) {
+				saveHeight( editor.getContentAreaContainer().offsetHeight );
+			}
+		} );
+	} );
 } );
 

@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 在 设置 → 离线模式 中进行配置。
 
 == Changelog ==
+
+= 1.2.3 =
+* 设置页面:文本栏现在为全宽(与页面标题同宽),高度可拖动调整并会记住。
 
 = 1.2.2 =
 * 插件头部:新增 `Update URI`(与插件 URI 相同),使更新来自 GitHub 仓库。

@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Modo sin conexión sencillo: los visitantes ven una página de sitio fuera de l�
 3. Configúralo en Ajustes → Modo sin conexión.
 
 == Changelog ==
+
+= 1.2.3 =
+* Página de ajustes: el campo de texto ahora ocupa todo el ancho (igual que el título de la página) y la altura se puede arrastrar y se recuerda.
 
 = 1.2.2 =
 * Cabecera del plugin: añadido `Update URI` (igual que la URI del plugin), para que las actualizaciones vengan del repositorio de GitHub.
