@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Mode hors ligne simple : les visiteurs voient une page hors ligne (HTTP 503), le
 3. Configurez-le sous Réglages → Mode hors ligne.
 
 == Changelog ==
+
+= 1.2.2 =
+* En-tête du plugin : ajout de `Update URI` (identique à l’URI du plugin), afin que les mises à jour proviennent du dépôt GitHub.
 
 = 1.2.1 =
 * Page de réglages : les libellés sont désormais alignés avec leurs champs.

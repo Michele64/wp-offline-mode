@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 設定 → オフラインモード で設定します。
 
 == Changelog ==
+
+= 1.2.2 =
+* プラグインヘッダー: `Update URI` を追加(プラグイン URI と同じ)。GitHub リポジトリから更新されます。
 
 = 1.2.1 =
 * 設定ページ: ラベルがそれぞれの入力欄に揃うようになりました。

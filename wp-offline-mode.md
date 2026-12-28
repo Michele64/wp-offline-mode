@@ -1,6 +1,6 @@
 # wp-offline-mode
 
-**Version:** 1.2.1
+**Version:** 1.2.2
 
 Projektdokumentation zum WordPress-Plugin „Offline Mode“ (deutscher Name: „Offline-Modus“).
 
@@ -57,9 +57,14 @@ Schema `major.minor.patch` (x.0.0 / 0.x.0 / 0.0.x). Die aktuelle Version steht i
 - `readme.txt` und `readme-<locale>.txt` (`Stable tag`)
 - `README.md` und `wp-offline-mode.md` (Zeile `**Version:**` direkt unter dem Titel)
 
-`release.sh` liest die Version nur, prüft, dass alle Stellen übereinstimmen, und macht dann Commit, Tag, Push und GitHub-Release mit ZIP-Asset (`offline-mode-<version>.zip`, Ordner im ZIP: `wp-offline-mode`). Es ändert selbst keine Dateien.
+`release.sh` liest die Version nur, prüft, dass alle Stellen übereinstimmen, und macht dann Commit, Tag, Push und GitHub-Release mit ZIP-Asset (`wp-offline-mode-<version>.zip`, Ordner im ZIP: `wp-offline-mode`, zusätzlich in den Projektordner kopiert). Es ändert selbst keine Dateien.
 
 ## Changelog
+
+### 1.2.2
+
+- Plugin-Header: `Update URI` ergänzt (gleich wie Plugin URI), damit WordPress das GitHub-Repository als Update-Quelle erkennt; `Contributors` in allen readme-Dateien auf `Michele64` korrigiert.
+- `release.sh` baut das Release-ZIP jetzt per `git archive` aus dem Tag, dadurch greifen die `export-ignore`-Regeln der `.gitattributes` (Doku, Skripte und `.po`-Dateien bleiben draußen); das ZIP wird zusätzlich in den Projektordner kopiert.
 
 ### 1.2.1
 

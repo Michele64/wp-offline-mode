@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Simple offline mode: visitors see an offline page (HTTP 503), administrators see
 3. Configure it under Settings → Offline Mode.
 
 == Changelog ==
+
+= 1.2.2 =
+* Plugin header: added `Update URI` (same as the plugin URI), so updates come from the GitHub repository.
 
 = 1.2.1 =
 * Settings page: labels are now aligned with their fields.
