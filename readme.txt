@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Simple offline mode: visitors see an offline page (HTTP 503), administrators see
 3. Configure it under Settings → Offline Mode.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: bypass link — a code word in the settings gives a link that lets a client see the site without logging in. The visit sets an HttpOnly cookie and the code word does not stay in the address bar. Validity in days, 0 = until the browser is closed.
+* The cookie only contains a hash of the code word, never the code itself; a changed code word invalidates existing links.
 
 = 1.2.5 =
 * The text box now grows with the heading: at least 620 px wide, wider only when the heading needs more room for one line. The free text keeps a readable measure (60ch).

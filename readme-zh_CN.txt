@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 在 设置 → 离线模式 中进行配置。
 
 == Changelog ==
+
+= 1.3.0 =
+* 新增:直达链接 — 在设置中填写口令即可生成链接,客户无需登录即可查看网站。访问时会设置 HttpOnly Cookie,地址栏中不再保留口令。有效期按天设置,0 = 直到关闭浏览器。
+* Cookie 中只保存口令的哈希值,绝不保存口令本身;修改口令会使已有链接失效。
 
 = 1.2.5 =
 * 文本框现在会随标题伸展:最小宽度 620 px,仅在标题需要更多空间容纳一行时才加宽。正文保持易读的行长(60ch)。

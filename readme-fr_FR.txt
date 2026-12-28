@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Mode hors ligne simple : les visiteurs voient une page hors ligne (HTTP 503), le
 3. Configurez-le sous Réglages → Mode hors ligne.
 
 == Changelog ==
+
+= 1.3.0 =
+* Nouveau : lien direct — un code secret dans les réglages produit un lien qui permet à un client de voir le site sans se connecter. La visite pose un cookie HttpOnly et le code secret ne reste pas dans la barre d’adresse. Validité en jours, 0 = jusqu’à la fermeture du navigateur.
+* Le cookie ne contient qu’un hachage du code, jamais le code lui-même ; changer le code invalide les liens existants.
 
 = 1.2.5 =
 * Le bloc de texte s’élargit désormais avec le titre : au moins 620 px de large, plus large seulement si le titre a besoin de plus de place sur une ligne. Le texte libre garde une longueur lisible (60ch).

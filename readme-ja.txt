@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. 設定 → オフラインモード で設定します。
 
 == Changelog ==
+
+= 1.3.0 =
+* 新機能: 直接リンク — 設定のコードワードから、顧客がログインせずにサイトを閲覧できるリンクを生成します。アクセス時に HttpOnly Cookie を設定し、コードワードはアドレスバーに残りません。有効期間は日数指定(0 = ブラウザーを閉じるまで)。
+* Cookie にはコードワードのハッシュのみが入り、コードワード自体は保存されません。コードワードを変更すると既存のリンクは無効になります。
 
 = 1.2.5 =
 * テキストボックスは見出しに合わせて広がるようになりました。最小 620 px で、見出しが1行に収まるためにより広い幅が必要なときだけ広がります。本文は読みやすい行長(60ch)に保たれます。

@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Simpel offlinetilstand: besøgende ser en offlineside (HTTP 503), administratore
 3. Konfigurer under Indstillinger → Offlinetilstand.
 
 == Changelog ==
+
+= 1.3.0 =
+* Nyt: Direktelink — et kodeord i indstillingerne giver et link, hvormed en kunde kan se siden uden at logge ind. Besøget sætter en HttpOnly-cookie, og kodeordet bliver ikke i adresselinjen. Gyldighed i dage, 0 = indtil browseren lukkes.
+* Cookien indeholder kun et hash af kodeordet, aldrig selve kodeordet; et ændret kodeord gør eksisterende links ugyldige.
 
 = 1.2.5 =
 * Tekstboksen vokser nu med overskriften: mindst 620 px bred, bredere kun når overskriften har brug for mere plads til én linje. Friteksten holdes på en læsbar linjelængde (60ch).

@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Modo offline simples: os visitantes veem uma página offline (HTTP 503) e os adm
 3. Configure-o em Configurações → Modo offline.
 
 == Changelog ==
+
+= 1.3.0 =
+* Novo: link direto — uma palavra-código nas configurações gera um link com o qual o cliente vê o site sem fazer login. A visita define um cookie HttpOnly e a palavra-código não fica na barra de endereços. Validade em dias, 0 = até fechar o navegador.
+* O cookie contém apenas um hash da palavra-código, nunca a palavra em si; alterar a palavra invalida os links existentes.
 
 = 1.2.5 =
 * A caixa de texto agora cresce com o título: no mínimo 620 px de largura, mais larga apenas se o título precisar de mais espaço em uma linha. O texto livre mantém um comprimento legível (60ch).

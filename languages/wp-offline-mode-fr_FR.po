@@ -8,14 +8,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "0 = only until the browser is closed."
+msgstr "0 = uniquement jusqu’à la fermeture du navigateur."
+
 msgid "Add hidden decoy email links that only spam bots can see"
 msgstr "Ajouter des liens e-mail leurres cachés que seuls les robots de spam voient"
 
 msgid "Background image"
 msgstr "Image d'arrière-plan"
 
+msgid "Bypass link"
+msgstr "Lien direct"
+
 msgid "Choose background image"
 msgstr "Choisir l'image d'arrière-plan"
+
+msgid "Code word"
+msgstr "Code secret"
 
 msgid "Decoy address (optional, default: spam-trap@your-domain)"
 msgstr "Adresse leurre (facultative, par défaut : spam-trap@votre-domaine)"
@@ -25,6 +34,9 @@ msgstr "Adresse e-mail"
 
 msgid "Enable offline mode"
 msgstr "Activer le mode hors ligne"
+
+msgid "Generate"
+msgstr "Générer"
 
 msgid "Heading"
 msgstr "Titre"
@@ -44,6 +56,9 @@ msgstr "Insérer un lien e-mail masqué"
 msgid "Link text (optional, otherwise the address is shown)"
 msgstr "Texte du lien (facultatif, sinon l'adresse est affichée)"
 
+msgid "Link to share:"
+msgstr "Lien à partager :"
+
 msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
 msgstr "Masquer une adresse e-mail : [email]nom@exemple.fr[/email] ou [email=nom@exemple.fr]Texte du lien[/email]"
 
@@ -55,6 +70,9 @@ msgstr "Mode hors ligne actif"
 
 msgid "Open preview"
 msgstr "Ouvrir l'aperçu"
+
+msgid "Opening the link once lets this browser see the site without logging in."
+msgstr "Ouvrir le lien une fois permet à ce navigateur de voir le site sans se connecter."
 
 msgid "Please enter a valid email address."
 msgstr "Veuillez saisir une adresse e-mail valide."
@@ -85,6 +103,9 @@ msgstr "Désactiver le mode hors ligne"
 
 msgid "Use image"
 msgstr "Utiliser l'image"
+
+msgid "Valid for (days)"
+msgstr "Valable pendant (jours)"
 
 msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."
 msgstr "Les visiteurs voient la page hors ligne (HTTP 503). Les administrateurs voient toujours le site normalement."

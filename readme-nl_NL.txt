@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Eenvoudige offlinemodus: bezoekers zien een offlinepagina (HTTP 503), beheerders
 3. Stel hem in onder Instellingen → Offlinemodus.
 
 == Changelog ==
+
+= 1.3.0 =
+* Nieuw: directe link — een codewoord in de instellingen levert een link waarmee een klant de site ziet zonder in te loggen. Het bezoek zet een HttpOnly-cookie en het codewoord blijft niet in de adresbalk. Geldigheid in dagen, 0 = tot de browser wordt gesloten.
+* De cookie bevat alleen een hash van het codewoord, nooit het codewoord zelf; een gewijzigd codewoord maakt bestaande links ongeldig.
 
 = 1.2.5 =
 * Het tekstvak groeit nu mee met de kop: minstens 620 px breed, breder alleen als de kop meer ruimte nodig heeft voor één regel. De vrije tekst houdt een leesbare regelbreedte (60ch).

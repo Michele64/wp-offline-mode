@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Modo sin conexión sencillo: los visitantes ven una página de sitio fuera de l�
 3. Configúralo en Ajustes → Modo sin conexión.
 
 == Changelog ==
+
+= 1.3.0 =
+* Nuevo: enlace directo — una palabra clave en los ajustes genera un enlace con el que un cliente ve el sitio sin iniciar sesión. La visita crea una cookie HttpOnly y la palabra clave no queda en la barra de direcciones. Validez en días, 0 = hasta cerrar el navegador.
+* La cookie solo contiene un hash de la palabra clave, nunca la palabra en sí; si cambias la palabra, los enlaces existentes dejan de valer.
 
 = 1.2.5 =
 * La caja de texto ahora crece con el título: al menos 620 px de ancho, más ancha solo si el título necesita más espacio para una línea. El texto libre mantiene una longitud legible (60ch).

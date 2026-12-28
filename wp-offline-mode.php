@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/Michele64/wp-offline-mode
  * Update URI:        https://github.com/Michele64/wp-offline-mode
  * Description:       Takes the website offline: notice in the admin bar, selectable background image and free text with an obfuscated email link.
- * Version:           1.2.5
+ * Version:           1.3.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OFFLINE_MODE_VERSION', '1.2.5' );
+define( 'OFFLINE_MODE_VERSION', '1.3.0' );
 define( 'OFFLINE_MODE_FILE', __FILE__ );
 define( 'OFFLINE_MODE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OFFLINE_MODE_URL', plugin_dir_url( __FILE__ ) );
@@ -151,6 +151,9 @@ final class Offline_Mode {
 
 	const OPTION = 'offline_mode_settings';
 
+	/** Cookie that grants the "codeword" bypass (value is a hash, never the code itself). */
+	const BYPASS_COOKIE = 'offline_mode_bypass';
+
 	/** @var Offline_Mode|null */
 	private static $instance = null;
 
@@ -196,6 +199,8 @@ final class Offline_Mode {
 			'box_height' => 0,
 			'honeypot' => 1,
 			'honeypot_email' => '',
+			'bypass_code' => '',
+			'bypass_days' => 7,
 		);
 	}
 
@@ -233,7 +238,75 @@ final class Offline_Mode {
 	 * Users who may see the normal site while offline mode is active.
 	 */
 	private function user_can_bypass() {
-		return (bool) apply_filters( 'offline_mode_user_can_bypass', current_user_can( 'manage_options' ) );
+		$bypass = current_user_can( 'manage_options' ) || $this->bypass_cookie_is_valid();
+
+		return (bool) apply_filters( 'offline_mode_user_can_bypass', $bypass );
+	}
+
+	/**
+	 * Cookie value for a code word: a hash, so the cookie never contains the code.
+	 *
+	 * @param string $code Code word from the settings.
+	 * @return string Hash.
+	 */
+	private function bypass_cookie_value( $code ) {
+		return wp_hash( 'offline-mode-bypass|' . $code );
+	}
+
+	/**
+	 * Whether the current visitor carries a valid bypass cookie.
+	 *
+	 * @return bool
+	 */
+	private function bypass_cookie_is_valid() {
+		$settings = self::get_settings();
+		$code     = (string) $settings['bypass_code'];
+
+		if ( '' === $code || ! isset( $_COOKIE[ self::BYPASS_COOKIE ] ) ) {
+			return false;
+		}
+
+		// Compared as a whole with hash_equals(); no sanitizing needed for a hash.
+		$cookie = (string) $_COOKIE[ self::BYPASS_COOKIE ]; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+
+		return hash_equals( $this->bypass_cookie_value( $code ), $cookie );
+	}
+
+	/**
+	 * Turns a visit with ?offline-mode-key=<code> into a bypass cookie and redirects
+	 * to the same URL without the key, so the code does not stay in the address bar.
+	 */
+	private function maybe_grant_bypass() {
+		if ( ! isset( $_GET['offline-mode-key'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return;
+		}
+
+		$settings = self::get_settings();
+		$code     = (string) $settings['bypass_code'];
+		$given    = sanitize_text_field( wp_unslash( $_GET['offline-mode-key'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+
+		if ( '' === $code || '' === $given || ! hash_equals( $code, $given ) ) {
+			return;
+		}
+
+		$days = (int) $settings['bypass_days'];
+
+		setcookie(
+			self::BYPASS_COOKIE,
+			$this->bypass_cookie_value( $code ),
+			array(
+				'expires'  => $days > 0 ? time() + $days * DAY_IN_SECONDS : 0,
+				'path'     => ( defined( 'COOKIEPATH' ) && COOKIEPATH ) ? COOKIEPATH : '/',
+				'domain'   => ( defined( 'COOKIE_DOMAIN' ) && COOKIE_DOMAIN ) ? COOKIE_DOMAIN : '',
+				'secure'   => is_ssl(),
+				'httponly' => true,
+				'samesite' => 'Lax',
+			)
+		);
+
+		nocache_headers();
+		wp_safe_redirect( remove_query_arg( 'offline-mode-key' ) );
+		exit;
 	}
 
 	/* ------------------------------------------------------------------
@@ -241,6 +314,8 @@ final class Offline_Mode {
 	 * ---------------------------------------------------------------- */
 
 	public function maybe_show_offline_page() {
+		$this->maybe_grant_bypass();
+
 		$preview = isset( $_GET['offline-mode-preview'] ) && $this->user_can_bypass(); // phpcs:ignore WordPress.Security.NonceVerification
 
 		if ( ! $preview ) {
@@ -459,6 +534,9 @@ final class Offline_Mode {
 			'box_height' => absint( $input['box_height'] ?? 0 ),
 			'honeypot' => empty( $input['honeypot'] ) ? 0 : 1,
 			'honeypot_email' => is_email( sanitize_email( $input['honeypot_email'] ?? '' ) ) ? sanitize_email( $input['honeypot_email'] ) : '',
+			// URL-safe only, so the code can be pasted into the bypass link as is.
+			'bypass_code' => preg_replace( '/[^A-Za-z0-9._~-]/', '', sanitize_text_field( $input['bypass_code'] ?? '' ) ),
+			'bypass_days' => min( 365, absint( $input['bypass_days'] ?? 0 ) ),
 		);
 	}
 
@@ -479,6 +557,7 @@ final class Offline_Mode {
 				'emailAddress'  => __( 'Email address', 'wp-offline-mode' ),
 				'emailLinkText' => __( 'Link text (optional, otherwise the address is shown)', 'wp-offline-mode' ),
 				'emailInvalid'  => __( 'Please enter a valid email address.', 'wp-offline-mode' ),
+				'homeUrl'       => home_url( '/' ),
 			)
 		);
 	}
@@ -489,6 +568,9 @@ final class Offline_Mode {
 		}
 		$s       = self::get_settings();
 		$img_url = $s['image_id'] ? wp_get_attachment_image_url( (int) $s['image_id'], 'medium' ) : '';
+		$bypass_link = ( '' !== (string) $s['bypass_code'] )
+			? home_url( '/?offline-mode-key=' . rawurlencode( $s['bypass_code'] ) )
+			: '';
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Offline Mode', 'wp-offline-mode' ); ?></h1>
@@ -560,6 +642,26 @@ final class Offline_Mode {
 							<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[honeypot]" value="1" <?php checked( ! empty( $s['honeypot'] ) ); ?>> <?php esc_html_e( 'Add hidden decoy email links that only spam bots can see', 'wp-offline-mode' ); ?></label><br>
 							<input type="email" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[honeypot_email]" value="<?php echo esc_attr( $s['honeypot_email'] ); ?>" placeholder="spam-trap@example.com">
 							<p class="description"><?php esc_html_e( 'Decoy address (optional, default: spam-trap@your-domain)', 'wp-offline-mode' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Bypass link', 'wp-offline-mode' ); ?></th>
+						<td>
+							<span class="om-size">
+								<label for="om-bypass-code"><?php esc_html_e( 'Code word', 'wp-offline-mode' ); ?></label>
+								<input type="text" class="regular-text" id="om-bypass-code" name="<?php echo esc_attr( self::OPTION ); ?>[bypass_code]" value="<?php echo esc_attr( $s['bypass_code'] ); ?>">
+							</span>
+							<button type="button" class="button" id="om-bypass-generate"><?php esc_html_e( 'Generate', 'wp-offline-mode' ); ?></button>
+							<p class="description"><?php esc_html_e( 'Opening the link once lets this browser see the site without logging in.', 'wp-offline-mode' ); ?></p>
+							<p>
+								<label for="om-bypass-days"><?php esc_html_e( 'Valid for (days)', 'wp-offline-mode' ); ?></label>
+								<input type="number" min="0" max="365" step="1" class="small-text" id="om-bypass-days" name="<?php echo esc_attr( self::OPTION ); ?>[bypass_days]" value="<?php echo esc_attr( (int) $s['bypass_days'] ); ?>">
+								<span class="description"><?php esc_html_e( '0 = only until the browser is closed.', 'wp-offline-mode' ); ?></span>
+							</p>
+							<p id="om-bypass-link-wrap"<?php echo '' !== (string) $s['bypass_code'] ? '' : ' style="display:none"'; ?>>
+								<label for="om-bypass-link"><?php esc_html_e( 'Link to share:', 'wp-offline-mode' ); ?></label>
+								<input type="text" readonly class="regular-text code" id="om-bypass-link" value="<?php echo esc_attr( $bypass_link ); ?>">
+							</p>
 						</td>
 					</tr>
 					<tr>

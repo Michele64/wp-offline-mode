@@ -39,5 +39,35 @@ jQuery( function ( $ ) {
 		$preview.hide().find( 'img' ).attr( 'src', '' );
 		$remove.hide();
 	} );
+
+	/* Bypass link: random code word and a live preview of the link to share. */
+	var $code = $( '#om-bypass-code' );
+	var $link = $( '#om-bypass-link' );
+
+	$( '#om-bypass-generate' ).on( 'click', function ( e ) {
+		e.preventDefault();
+
+		// No 0/O/1/l/I, so the code can be read out over the phone.
+		var chars  = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+		var bytes  = new Uint32Array( 20 );
+		var result = '';
+
+		window.crypto.getRandomValues( bytes );
+
+		for ( var i = 0; i < bytes.length; i++ ) {
+			result += chars.charAt( bytes[ i ] % chars.length );
+		}
+
+		$code.val( result );
+
+		if ( $link.length ) {
+			$link.val( offlineModeL10n.homeUrl + '?offline-mode-key=' + encodeURIComponent( result ) );
+			$( '#om-bypass-link-wrap' ).show();
+		}
+	} );
+
+	$link.on( 'focus', function () {
+		this.select();
+	} );
 } );
 

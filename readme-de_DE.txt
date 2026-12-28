@@ -4,7 +4,7 @@ Tags: offline, maintenance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ Einfacher Offline-Modus: Besucher sehen eine Offline-Seite (HTTP 503), Administr
 3. Unter Einstellungen → Offline-Modus konfigurieren.
 
 == Changelog ==
+
+= 1.3.0 =
+* Neu: Direktzugang — ein Codewort in den Einstellungen ergibt einen Link, mit dem ein Kunde die Seite ohne Anmeldung sieht. Der Aufruf setzt ein HttpOnly-Cookie, das Codewort bleibt nicht in der Adresszeile. Gültigkeit in Tagen, 0 = bis der Browser geschlossen wird.
+* Das Cookie enthält nur einen Hash des Codeworts, nie das Codewort selbst; ein geändertes Codewort macht bestehende Links ungültig.
 
 = 1.2.5 =
 * Der Textbereich wächst jetzt mit der Überschrift: mindestens 620 px breit, breiter nur, wenn sie für eine Zeile mehr Platz braucht. Der Freitext bleibt auf eine lesbare Zeilenlänge (60ch) begrenzt.

@@ -1,6 +1,6 @@
 # wp-offline-mode
 
-**Version:** 1.2.5
+**Version:** 1.3.0
 
 Projektdokumentation zum WordPress-Plugin „Offline Mode“ (deutscher Name: „Offline-Modus“).
 
@@ -12,6 +12,7 @@ Projektdokumentation zum WordPress-Plugin „Offline Mode“ (deutscher Name: �
 - `wp-login.php`, `wp-admin`, REST-API, Cron und AJAX sind nicht betroffen.
 - Admin-Leisten-Eintrag `offline-mode` (rot) für Nutzer mit `manage_options`, solange der Modus aktiv ist. Untermenü: Einstellungen, Ausschalten (per Nonce gesicherter Aufruf `admin-post.php?action=offline_mode_disable`).
 - Vorschau: `/?offline-mode-preview=1` (nur für Nutzer mit Bypass-Recht).
+- Direktzugang: `/?offline-mode-key=<Codewort>` setzt bei passendem Codewort (`hash_equals`, Option `bypass_code`, leer = aus) das `HttpOnly`-Cookie `offline_mode_bypass` mit `SameSite=Lax`, `secure` unter HTTPS und der Gültigkeit aus `bypass_days` (0 = Session), und leitet ohne den Parameter auf dieselbe URL um. Cookie-Wert ist `wp_hash()` des Codeworts, nicht das Codewort selbst. Der Filter `offline_mode_user_can_bypass` umfasst damit auch Cookie-Besucher. Der Link steht im Server-Log — Codewort lang wählen.
 - Honeypot: Die Offline-Seite enthält einen versteckten Köder-Link (`mailto:`, per CSS außerhalb des Bildschirms, `aria-hidden`, `tabindex=-1`, `rel=nofollow`), den nur E-Mail-Sammler lesen. Standardmäßig an; Option `honeypot` und optional `honeypot_email`, Standardadresse `spam-trap@<domain>`. Auf dieser Adresse eingehende Mails stammen von Bots.
 - Editor-Leiste: `assets/editor-email.js` fügt dem Editor `offline_mode_text` per `tinymce.on('AddEditor')` den Button `offline_mode_email` hinzu (Brief-Symbol als eingebettetes SVG, damit er ohne Icon-Schrift sichtbar bleibt). Er öffnet einen Dialog mit Adresse und optionalem Linktext und fügt den `[email]`-Tag ein. Im Text-Tab gibt es zusätzlich den Quicktags-Button „@ email“. Kein PHP-Filter nötig.
 - Der Text läuft durch `wp_kses_post()` und `wpautop()`; `[email]…[/email]`-Tags werden durch einen mit `antispambot()` verschleierten `mailto:`-Link ersetzt.
@@ -61,6 +62,12 @@ Schema `major.minor.patch` (x.0.0 / 0.x.0 / 0.0.x). Die aktuelle Version steht i
 `release.sh` liest die Version nur, prüft, dass alle Stellen übereinstimmen, und macht dann Commit, Tag, Push und GitHub-Release mit ZIP-Asset (`wp-offline-mode-<version>.zip`, Ordner im ZIP: `wp-offline-mode`, zusätzlich in den Projektordner kopiert). Es ändert selbst keine Dateien.
 
 ## Changelog
+
+### 1.3.0
+
+- Neu: Direktzugang für Kunden. Optionen `bypass_code` und `bypass_days`; `/?offline-mode-key=<Codewort>` setzt das `HttpOnly`-Cookie `offline_mode_bypass` (Wert = `wp_hash()` des Codeworts, `SameSite=Lax`, `secure` unter HTTPS) und leitet ohne Parameter weiter, damit das Codewort nicht in der Adresszeile bleibt. Vergleich per `hash_equals()`, Gültigkeit 0–365 Tage (0 = bis der Browser geschlossen wird). Ein geändertes Codewort macht bestehende Cookies ungültig.
+- Einstellungsseite: Feld für das Codewort mit Button „Erzeugen“ (20 Zeichen ohne 0/O/1/l/I) und Anzeige des fertigen Links zum Weitergeben.
+- 7 neue Strings in `.pot` und allen 10 `.po`; `.mo` mit `msgfmt -c` neu gebaut.
 
 ### 1.2.5
 

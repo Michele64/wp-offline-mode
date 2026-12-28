@@ -7,13 +7,22 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "0 = only until the browser is closed."
+msgstr ""
+
 msgid "Add hidden decoy email links that only spam bots can see"
 msgstr ""
 
 msgid "Background image"
 msgstr ""
 
+msgid "Bypass link"
+msgstr ""
+
 msgid "Choose background image"
+msgstr ""
+
+msgid "Code word"
 msgstr ""
 
 msgid "Decoy address (optional, default: spam-trap@your-domain)"
@@ -23,6 +32,9 @@ msgid "Email address"
 msgstr ""
 
 msgid "Enable offline mode"
+msgstr ""
+
+msgid "Generate"
 msgstr ""
 
 msgid "Heading"
@@ -43,6 +55,9 @@ msgstr ""
 msgid "Link text (optional, otherwise the address is shown)"
 msgstr ""
 
+msgid "Link to share:"
+msgstr ""
+
 msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
 msgstr ""
 
@@ -53,6 +68,9 @@ msgid "Offline mode active"
 msgstr ""
 
 msgid "Open preview"
+msgstr ""
+
+msgid "Opening the link once lets this browser see the site without logging in."
 msgstr ""
 
 msgid "Please enter a valid email address."
@@ -83,6 +101,9 @@ msgid "Turn off offline mode"
 msgstr ""
 
 msgid "Use image"
+msgstr ""
+
+msgid "Valid for (days)"
 msgstr ""
 
 msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."

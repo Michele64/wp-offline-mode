@@ -8,14 +8,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "0 = only until the browser is closed."
+msgstr "0 = kun indtil browseren lukkes."
+
 msgid "Add hidden decoy email links that only spam bots can see"
 msgstr "Tilføj skjulte lokke-e-mail-links, som kun spambots kan se"
 
 msgid "Background image"
 msgstr "Baggrundsbillede"
 
+msgid "Bypass link"
+msgstr "Direktelink"
+
 msgid "Choose background image"
 msgstr "Vælg baggrundsbillede"
+
+msgid "Code word"
+msgstr "Kodeord"
 
 msgid "Decoy address (optional, default: spam-trap@your-domain)"
 msgstr "Lokkeadresse (valgfri, standard: spam-trap@dit-domæne)"
@@ -25,6 +34,9 @@ msgstr "E-mailadresse"
 
 msgid "Enable offline mode"
 msgstr "Aktivér offlinetilstand"
+
+msgid "Generate"
+msgstr "Generér"
 
 msgid "Heading"
 msgstr "Overskrift"
@@ -44,6 +56,9 @@ msgstr "Indsæt sløret e-mail-link"
 msgid "Link text (optional, otherwise the address is shown)"
 msgstr "Linktekst (valgfri, ellers vises adressen)"
 
+msgid "Link to share:"
+msgstr "Link, der kan deles:"
+
 msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
 msgstr "Slør en e-mailadresse: [email]navn@eksempel.dk[/email] eller [email=navn@eksempel.dk]Linktekst[/email]"
 
@@ -55,6 +70,9 @@ msgstr "Offlinetilstand aktiv"
 
 msgid "Open preview"
 msgstr "Åbn forhåndsvisning"
+
+msgid "Opening the link once lets this browser see the site without logging in."
+msgstr "Når linket åbnes én gang, kan denne browser se siden uden at logge ind."
 
 msgid "Please enter a valid email address."
 msgstr "Angiv en gyldig e-mailadresse."
@@ -85,6 +103,9 @@ msgstr "Slå offlinetilstand fra"
 
 msgid "Use image"
 msgstr "Brug billede"
+
+msgid "Valid for (days)"
+msgstr "Gyldig i (dage)"
 
 msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."
 msgstr "Besøgende ser offlinesiden (HTTP 503). Administratorer ser stadig hjemmesiden som normalt."

@@ -8,14 +8,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "0 = only until the browser is closed."
+msgstr "0 = solo fino alla chiusura del browser."
+
 msgid "Add hidden decoy email links that only spam bots can see"
 msgstr "Aggiungi link e-mail esca nascosti che vedono solo i bot di spam"
 
 msgid "Background image"
 msgstr "Immagine di sfondo"
 
+msgid "Bypass link"
+msgstr "Link diretto"
+
 msgid "Choose background image"
 msgstr "Scegli immagine di sfondo"
+
+msgid "Code word"
+msgstr "Codice"
 
 msgid "Decoy address (optional, default: spam-trap@your-domain)"
 msgstr "Indirizzo esca (facoltativo, predefinito: spam-trap@tuo-dominio)"
@@ -25,6 +34,9 @@ msgstr "Indirizzo e-mail"
 
 msgid "Enable offline mode"
 msgstr "Attiva modalità offline"
+
+msgid "Generate"
+msgstr "Genera"
 
 msgid "Heading"
 msgstr "Titolo"
@@ -44,6 +56,9 @@ msgstr "Inserisci link e-mail offuscato"
 msgid "Link text (optional, otherwise the address is shown)"
 msgstr "Testo del link (facoltativo, altrimenti viene mostrato l'indirizzo)"
 
+msgid "Link to share:"
+msgstr "Link da condividere:"
+
 msgid "Obfuscate an email address: [email]name@example.com[/email] or [email=name@example.com]Link text[/email]"
 msgstr "Offuscare un indirizzo e-mail: [email]nome@esempio.it[/email] oppure [email=nome@esempio.it]Testo del link[/email]"
 
@@ -55,6 +70,9 @@ msgstr "Modalità offline attiva"
 
 msgid "Open preview"
 msgstr "Apri anteprima"
+
+msgid "Opening the link once lets this browser see the site without logging in."
+msgstr "Aprendo il link una volta, questo browser vede il sito senza effettuare l’accesso."
 
 msgid "Please enter a valid email address."
 msgstr "Inserisci un indirizzo e-mail valido."
@@ -85,6 +103,9 @@ msgstr "Disattiva modalità offline"
 
 msgid "Use image"
 msgstr "Usa immagine"
+
+msgid "Valid for (days)"
+msgstr "Valido per (giorni)"
 
 msgid "Visitors see the offline page (HTTP 503). Administrators still see the website as usual."
 msgstr "I visitatori vedono la pagina offline (HTTP 503). Gli amministratori continuano a vedere il sito normalmente."
